@@ -159,8 +159,11 @@ def build_architecture() -> None:
     arrow_line(draw, (848, 255), (848, 365))
     arrow_line(draw, (710, 432), (630, 432))
     arrow_line(draw, (330, 432), (250, 432))
-    arrow_line(draw, (135, 500), (135, 610))
-    arrow_line(draw, (135, 677), (330, 677))
+    polyline_arrow(
+        draw,
+        [(135, 500), (135, 677), (330, 677)],
+        color=TEAL,
+    )
     arrow_line(draw, (630, 677), (710, 677))
     polyline_arrow(
         draw,
