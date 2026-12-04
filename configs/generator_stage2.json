@@ -1,0 +1,32 @@
+{
+  "data": {
+    "train_path": "data/generated/train.jsonl",
+    "validation_path": "data/generated/validation.jsonl",
+    "output_dir": "checkpoints/repro/stage2"
+  },
+  "model": {
+    "max_seq_len": 192,
+    "d_model": 128,
+    "n_heads": 4,
+    "n_layers": 4,
+    "d_ff": 512,
+    "dropout": 0.1,
+    "tie_embeddings": true
+  },
+  "training": {
+    "seed": 7506,
+    "epochs": 4,
+    "batch_size": 128,
+    "learning_rate": 0.0006,
+    "weight_decay": 0.01,
+    "warmup_steps": 200,
+    "gradient_clip": 1.0,
+    "label_smoothing": 0.02,
+    "connection_loss_weight": 1.0,
+    "num_workers": 0,
+    "num_threads": 8,
+    "log_every": 100,
+    "max_train_samples": null,
+    "max_validation_samples": 2500
+  }
+}

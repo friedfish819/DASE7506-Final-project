@@ -1,0 +1,30 @@
+{
+  "status": "built",
+  "path": "index.html",
+  "metrics": {
+    "generator_validation_valid_rate": 1.0,
+    "generator_validation_constraint_accuracy": 0.9660738038277512,
+    "verifier_id_constraint_auc": 0.8927730979035401,
+    "verifier_id_sample_accuracy": 0.7848,
+    "agent_validation_initial": 0.58,
+    "agent_validation_final": 0.7972,
+    "agent_validation_gain": 0.21720000000000006,
+    "agent_compositional_initial": 0.442,
+    "agent_compositional_final": 0.719
+  },
+  "source_artifacts": [
+    "artifacts/generator/validation_full.json",
+    "artifacts/verifier/id_test_full.json",
+    "artifacts/agent/validation_full.json",
+    "artifacts/agent/id_test_500.json",
+    "artifacts/agent/compositional_full.json"
+  ],
+  "tabs": [
+    "overview",
+    "generator",
+    "verifier",
+    "agent",
+    "results"
+  ],
+  "example_agent_case": "val_000019"
+}

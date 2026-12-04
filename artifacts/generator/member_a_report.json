@@ -1,0 +1,86 @@
+{
+  "status": "pass",
+  "checkpoint": "checkpoints\\generator\\best.pt",
+  "checkpoint_sha256": "c9d01123025eec45c3bc8432a9dec725c3ac0c6db08c1e0101994262750c87fd",
+  "checkpoint_epoch": 2,
+  "checkpoint_validation_loss": 0.25397963672876356,
+  "vocabulary_size": 61,
+  "sample_count": 50,
+  "valid_program_rate": 1.0,
+  "all_constraints_rate": 0.72,
+  "elapsed_seconds": 4.216763400007039,
+  "first_case_artifacts": {
+    "target_svg": "artifacts\\generator\\member_a_check\\target.svg",
+    "generated_svg": "artifacts\\generator\\member_a_check\\generated.svg",
+    "constraint_checks": [
+      {
+        "constraint_id": "count_2",
+        "kind": "object_count",
+        "satisfied": true,
+        "reason": "count=2, expected=2"
+      },
+      {
+        "constraint_id": "shape_obj_0",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=triangle, expected=triangle"
+      },
+      {
+        "constraint_id": "color_obj_0",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=green, expected=green"
+      },
+      {
+        "constraint_id": "size_obj_0",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=1, expected=1"
+      },
+      {
+        "constraint_id": "position_obj_0",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(0,0), expected=(0,0)"
+      },
+      {
+        "constraint_id": "shape_obj_1",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=star, expected=star"
+      },
+      {
+        "constraint_id": "color_obj_1",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=blue, expected=blue"
+      },
+      {
+        "constraint_id": "size_obj_1",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=2, expected=2"
+      },
+      {
+        "constraint_id": "position_obj_1",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(2,4), expected=(2,4)"
+      },
+      {
+        "constraint_id": "spatial_obj_1_obj_0_below",
+        "kind": "spatial_relation",
+        "satisfied": true,
+        "reason": "obj_1 at (2,4), obj_0 at (0,0), relation=below"
+      },
+      {
+        "constraint_id": "connection_obj_0_obj_1_yellow_arrow",
+        "kind": "connection",
+        "satisfied": true,
+        "reason": "connection obj_0->obj_1 yellow arrow found"
+      }
+    ]
+  },
+  "data_manifest": "data\\generated\\manifest.json",
+  "data_manifest_sha256": "831ee9bc87d5ace859fab27d174f7f19fb14a9037b985f518d752280363b5396"
+}

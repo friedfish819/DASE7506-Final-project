@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CanvasAgent · Interactive Demo</title>
+  <style>
+    :root {
+      --navy:#17324d; --navy2:#244a67; --teal:#0e7c86; --teal2:#e2f3f2;
+      --orange:#e07a5f; --orange2:#fcebe6; --paper:#f3f6f8;
+      --line:#d7e0e5; --text:#25333d; --muted:#657681; --white:#fff;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--text);
+      font-family:Segoe UI,Arial,sans-serif; }
+    button, textarea { font:inherit; }
+    a { color:var(--teal); }
+    header { padding:30px 36px 26px; color:white;
+      background:
+        radial-gradient(circle at 88% 20%, rgba(14,124,134,.4), transparent 26%),
+        linear-gradient(135deg,#142d45,#1c425d 60%,#0c515a); }
+    .kicker { color:#9bd6d9; font-size:10px; font-weight:800;
+      letter-spacing:.14em; text-transform:uppercase; }
+    h1 { margin:8px 0 7px; font-size:36px; }
+    header p { margin:0; color:#d5e5ec; max-width:840px; line-height:1.55; }
+    .status-row { display:flex; align-items:center; gap:8px; margin-top:16px;
+      font-size:11px; color:#d6e7ed; }
+    .dot { width:8px; height:8px; border-radius:50%; background:#f0bd62; }
+    .dot.ready { background:#7ed7a3; }
+    .top-links { position:absolute; right:36px; top:30px; display:flex; gap:8px; }
+    .top-links a { color:white; text-decoration:none; border:1px solid rgba(255,255,255,.3);
+      border-radius:7px; padding:7px 10px; font-size:11px; }
+    main { display:grid; grid-template-columns:minmax(330px,460px) 1fr;
+      gap:18px; padding:22px; max-width:1480px; margin:0 auto; }
+    .panel { background:white; border:1px solid var(--line); border-radius:13px;
+      box-shadow:0 8px 24px rgba(23,50,77,.06); }
+    .input-panel { padding:18px; align-self:start; position:sticky; top:18px; }
+    .panel h2 { margin:0 0 10px; color:var(--navy); font-size:18px; }
+    .panel p { margin:7px 0; line-height:1.52; font-size:12px; color:#4b5f6b; }
+    textarea { width:100%; min-height:260px; resize:vertical; border:1px solid #bfcbd3;
+      border-radius:9px; padding:12px; font-size:13px; line-height:1.55;
+      color:var(--text); background:#fbfcfd; }
+    textarea:focus { outline:2px solid rgba(14,124,134,.22); border-color:var(--teal); }
+    .examples { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 13px; }
+    .example-button { border:1px solid var(--line); background:#f5f8f9; color:#405562;
+      padding:6px 8px; border-radius:6px; cursor:pointer; font-size:10px; }
+    .example-button:hover { border-color:var(--teal); color:var(--teal); }
+    .run-row { display:flex; gap:9px; align-items:center; margin-top:12px; }
+    .run-button { flex:1; border:0; background:var(--navy); color:white;
+      border-radius:8px; padding:11px 14px; font-weight:800; cursor:pointer; }
+    .run-button:disabled { opacity:.55; cursor:wait; }
+    .clear-button { border:1px solid var(--line); background:white; color:var(--navy);
+      border-radius:8px; padding:10px 12px; cursor:pointer; }
+    .syntax { margin-top:15px; padding:10px 12px; border-radius:8px;
+      background:var(--teal2); color:#285c62; font-size:11px; line-height:1.55; }
+    .syntax code { background:rgba(255,255,255,.7); padding:1px 3px; border-radius:3px; }
+    .size-guide { margin-top:10px; padding-top:10px;
+      border-top:1px solid rgba(14,124,134,.18); }
+    .size-items { display:flex; align-items:flex-end; gap:16px; }
+    .size-item { display:flex; flex:0 0 52px; width:52px;
+      flex-direction:column; align-items:center; gap:6px; color:#285c62; }
+    .size-visual { height:40px; display:flex; align-items:center;
+      justify-content:center; }
+    .size-shape { display:block; border-radius:50%; background:var(--teal); }
+    .size-label { display:block; font-size:10px; font-weight:700; line-height:1.2;
+      white-space:nowrap; }
+    .size-guide-note { display:block; margin-top:8px; font-size:10px;
+      line-height:1.45; }
+    .size-1 { width:13px; height:13px; }
+    .size-2 { width:27px; height:27px; }
+    .size-3 { width:40px; height:40px; }
+    .result-panel { padding:18px; min-height:600px; }
+    .empty { padding:70px 20px; text-align:center; color:var(--muted); }
+    .empty strong { display:block; color:var(--navy); font-size:18px; margin-bottom:7px; }
+    .error { display:none; margin-bottom:14px; padding:12px 14px; border-radius:8px;
+      background:var(--orange2); border-left:4px solid var(--orange); font-size:12px;
+      line-height:1.5; white-space:pre-wrap; }
+    .summary-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:9px;
+      margin-bottom:15px; }
+    .metric { border:1px solid var(--line); border-radius:8px; padding:10px 12px;
+      background:#f8fafb; }
+    .metric small { display:block; color:var(--muted); font-size:10px; margin-bottom:4px; }
+    .metric b { font-size:18px; color:var(--navy); }
+    .compare { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0; }
+    .image-card { border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+    .image-card h3 { margin:0; padding:9px 11px; font-size:11px;
+      background:#f0f4f6; color:var(--navy); }
+    .svgbox { background:white; aspect-ratio:1/1; display:flex; align-items:center; }
+    .svgbox svg { width:100%; height:100%; display:block; }
+    .steps { display:flex; gap:9px; overflow-x:auto; padding:3px 0 10px; }
+    .step { flex:0 0 190px; border:1px solid var(--line); border-radius:9px;
+      overflow:hidden; background:white; }
+    .step .svgbox { width:100%; }
+    .step-info { padding:9px 10px; font-size:10px; line-height:1.4; color:var(--muted); }
+    .step-info b { display:block; color:var(--navy); font-size:11px; margin-bottom:3px; }
+    .badge { display:inline-block; border-radius:999px; padding:3px 7px;
+      font-size:9px; font-weight:800; margin-bottom:4px; }
+    .badge.pass { color:#27794b; background:#e9f7ee; }
+    .badge.fail { color:#a54a32; background:#fff0eb; }
+    .checks { margin-top:14px; border:1px solid var(--line); border-radius:9px;
+      overflow:hidden; }
+    .checks h3 { margin:0; padding:10px 12px; background:var(--navy); color:white;
+      font-size:12px; }
+    .constraint { display:grid; grid-template-columns:1.7fr 1fr 46px 50px;
+      gap:8px; align-items:center; padding:7px 11px; border-top:1px solid #e7ecef;
+      font-size:10px; }
+    .constraint:first-of-type { border-top:0; }
+    .bar { height:6px; border-radius:99px; background:#e7ecef; overflow:hidden; }
+    .bar span { display:block; height:100%; background:var(--teal); }
+    .value { text-align:right; font-variant-numeric:tabular-nums; }
+    details { margin-top:13px; border:1px solid var(--line); border-radius:9px;
+      padding:9px 12px; background:#fbfcfd; font-size:11px; }
+    summary { cursor:pointer; color:var(--navy); font-weight:700; }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:10px;
+      line-height:1.45; background:#eef2f4; padding:10px; border-radius:6px; }
+    .download { display:none; margin-top:12px; background:var(--teal); color:white;
+      border:0; border-radius:7px; padding:8px 11px; cursor:pointer; font-size:11px; }
+    .spinner { width:14px; height:14px; border:2px solid #cbd7de;
+      border-top-color:var(--teal); border-radius:50%; animation:spin .8s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @media (max-width:980px) {
+      main { grid-template-columns:1fr; }
+      .input-panel { position:static; }
+      .summary-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:620px) {
+      header { padding:24px 20px; } h1 { font-size:30px; }
+      .top-links { position:static; margin-top:14px; }
+      main { padding:12px; } .summary-grid,.compare { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-links">
+      <a href="/index.html">Static gallery</a>
+      <a href="/api/health" target="_blank">API health</a>
+    </div>
+    <div class="kicker">CanvasAgent · local interactive demo</div>
+    <h1>Type a scene. Watch the agent revise it.</h1>
+    <p>
+      A frozen text-to-program model draws the first SVG. A visual verifier checks
+      each constraint. A learned revision policy proposes edits, and the controller
+      reruns verification before accepting them.
+    </p>
+    <div class="status-row">
+      <span id="statusDot" class="dot"></span>
+      <span id="statusText">Connecting to local backend…</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel input-panel">
+      <h2>Scene description</h2>
+      <p>Choose an example or edit the text directly.</p>
+      <div id="examples" class="examples"></div>
+      <textarea id="instruction" spellcheck="false"></textarea>
+      <div class="run-row">
+        <button id="runButton" class="run-button">Run CanvasAgent</button>
+        <button id="clearButton" class="clear-button">Clear</button>
+      </div>
+      <div class="syntax">
+        <b>Supported format:</b> exactly 1–4 objects on a 9×9 canvas.
+        Include <code>x</code>, <code>y</code>, and <code>size</code>.
+        Shapes: circle, square, triangle, star. Colors: red, blue, green, yellow.
+        Relations: left of, right of, above, below, near.
+        Connections use arrow or line.
+        <div class="size-guide" aria-label="Size 1, 2 and 3 relative scale">
+          <div class="size-items">
+            <span class="size-item">
+              <span class="size-visual"><i class="size-shape size-1"></i></span>
+              <span class="size-label">size 1</span>
+            </span>
+            <span class="size-item">
+              <span class="size-visual"><i class="size-shape size-2"></i></span>
+              <span class="size-label">size 2</span>
+            </span>
+            <span class="size-item">
+              <span class="size-visual"><i class="size-shape size-3"></i></span>
+              <span class="size-label">size 3</span>
+            </span>
+          </div>
+          <span class="size-guide-note">
+            Size controls relative shape scale and is prompt-locked by the demo decoder.
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel result-panel">
+      <div id="error" class="error"></div>
+      <div id="empty" class="empty">
+        <strong>No generation yet</strong>
+        Run a prompt to see the initial drawing, verifier checks, edit trace,
+        and final SVG.
+      </div>
+      <div id="result" style="display:none">
+        <div id="summary" class="summary-grid"></div>
+        <div class="compare">
+          <div class="image-card"><h3>Initial generation</h3>
+            <div id="initialSvg" class="svgbox"></div></div>
+          <div class="image-card"><h3>Final drawing</h3>
+            <div id="finalSvg" class="svgbox"></div></div>
+        </div>
+        <h2>Edit trace</h2>
+        <div id="steps" class="steps"></div>
+        <div class="checks">
+          <h3>Final visual verifier checks</h3>
+          <div id="constraints"></div>
+        </div>
+        <details>
+          <summary>Parsed instruction and deterministic audit</summary>
+          <p><b>Normalized instruction:</b> <span id="normalized"></span></p>
+          <pre id="auditJson"></pre>
+        </details>
+        <button id="download" class="download">Download result JSON</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const instructionEl = document.getElementById("instruction");
+    const runButton = document.getElementById("runButton");
+    const clearButton = document.getElementById("clearButton");
+    const errorEl = document.getElementById("error");
+    const emptyEl = document.getElementById("empty");
+    const resultEl = document.getElementById("result");
+    const statusDot = document.getElementById("statusDot");
+    const statusText = document.getElementById("statusText");
+    let lastResult = null;
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, c => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+      })[c]);
+    }
+
+    function showError(message) {
+      errorEl.textContent = message;
+      errorEl.style.display = "block";
+    }
+
+    function clearError() {
+      errorEl.textContent = "";
+      errorEl.style.display = "none";
+    }
+
+    async function loadExamples() {
+      try {
+        const response = await fetch("/api/examples");
+        const data = await response.json();
+        if (!data.ok) throw new Error("Could not load examples");
+        const container = document.getElementById("examples");
+        data.examples.forEach((example, index) => {
+          const button = document.createElement("button");
+          button.className = "example-button";
+          button.textContent = example.name;
+          button.addEventListener("click", () => {
+            instructionEl.value = example.instruction;
+          });
+          container.appendChild(button);
+          if (index === 0) instructionEl.value = example.instruction;
+        });
+        if (new URLSearchParams(location.search).get("autorun") === "1") {
+          setTimeout(() => runButton.click(), 250);
+        }
+      } catch (error) {
+        showError("Examples could not be loaded. Is the local server running?");
+      }
+    }
+
+    async function checkHealth() {
+      try {
+        const response = await fetch("/api/health");
+        const data = await response.json();
+        statusDot.classList.add("ready");
+        statusText.textContent = data.models_loaded
+          ? `Frozen models loaded · ${data.device}`
+          : `Backend ready · ${data.device} models load on first run`;
+      } catch (error) {
+        statusText.textContent = "Local backend unavailable";
+      }
+    }
+
+    function constraintHtml(check) {
+      const p = check.probability_satisfied;
+      return `
+        <div class="constraint">
+          <div>${escapeHtml(check.constraint_id)}</div>
+          <div class="bar"><span style="width:${(p * 100).toFixed(1)}%"></span></div>
+          <div class="value">${p.toFixed(3)}</div>
+          <div><span class="badge ${check.satisfied ? "pass" : "fail"}">
+            ${check.satisfied ? "PASS" : "FAIL"}</span></div>
+        </div>`;
+    }
+
+    function renderResult(data) {
+      lastResult = data;
+      emptyEl.style.display = "none";
+      resultEl.style.display = "block";
+      const initial = data.initial.audit;
+      const final = data.final.audit;
+      document.getElementById("summary").innerHTML = `
+        <div class="metric"><small>Initial audit</small>
+          <b>${(initial.constraint_accuracy * 100).toFixed(1)}%</b></div>
+        <div class="metric"><small>Final audit</small>
+          <b>${(final.constraint_accuracy * 100).toFixed(1)}%</b></div>
+        <div class="metric"><small>Accepted edits</small>
+          <b>${data.metrics.accepted_edits}</b></div>
+        <div class="metric"><small>Runtime</small>
+          <b>${data.metrics.elapsed_seconds.toFixed(2)}s</b></div>`;
+      document.getElementById("initialSvg").innerHTML = data.initial.svg;
+      document.getElementById("finalSvg").innerHTML = data.final.svg;
+      document.getElementById("steps").innerHTML = data.steps.map(step => {
+        const action = step.action
+          ? `${step.action.op} · gain ${step.predicted_gain.toFixed(3)}`
+          : `Initial · ${step.stop_reason || "ready"}`;
+        return `<div class="step">
+          <div class="svgbox">${step.svg}</div>
+          <div class="step-info"><b>Step ${step.step}: ${escapeHtml(action)}</b>
+            verifier ${step.verification.global_score.toFixed(3)} ·
+            candidates ${step.candidate_count} ·
+            ${step.accepted ? "accepted" : "not accepted"}</div>
+        </div>`;
+      }).join("");
+      document.getElementById("constraints").innerHTML =
+        data.final.verification.constraints.map(constraintHtml).join("");
+      document.getElementById("normalized").textContent = data.instruction;
+      document.getElementById("auditJson").textContent = JSON.stringify({
+        parsed_constraints: data.constraints,
+        final_program: data.final.program,
+        decoding: data.decoding,
+        initial_audit: data.initial.audit,
+        final_audit: data.final.audit,
+        controller: data.controller,
+        metrics: data.metrics,
+      }, null, 2);
+      document.getElementById("download").style.display = "inline-block";
+    }
+
+    runButton.addEventListener("click", async () => {
+      const instruction = instructionEl.value.trim();
+      if (!instruction) {
+        showError("Enter a scene description first.");
+        return;
+      }
+      clearError();
+      runButton.disabled = true;
+      runButton.textContent = "Running agent…";
+      statusText.textContent = "Loading/using frozen models and revising the drawing…";
+      try {
+        const response = await fetch("/api/run", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({instruction})
+        });
+        const data = await response.json();
+        if (!response.ok || !data.ok) {
+          throw new Error([data.error, data.hint].filter(Boolean).join("\n"));
+        }
+        renderResult(data);
+        statusDot.classList.add("ready");
+        statusText.textContent = "Inference complete · frozen CPU checkpoints";
+      } catch (error) {
+        showError(error.message || String(error));
+        statusText.textContent = "Request failed";
+      } finally {
+        runButton.disabled = false;
+        runButton.textContent = "Run CanvasAgent";
+      }
+    });
+
+    clearButton.addEventListener("click", () => {
+      instructionEl.value = "";
+      instructionEl.focus();
+      clearError();
+    });
+
+    document.getElementById("download").addEventListener("click", () => {
+      if (!lastResult) return;
+      const blob = new Blob([JSON.stringify(lastResult, null, 2)], {
+        type: "application/json"
+      });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `${lastResult.case_id}.json`;
+      anchor.click();
+      URL.revokeObjectURL(url);
+    });
+
+    instructionEl.addEventListener("keydown", event => {
+      if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        runButton.click();
+      }
+    });
+
+    loadExamples();
+    checkHealth();
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360" role="img" aria-label="CanvasAgent drawing">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g id="grid" stroke="#E6EAED" stroke-width="0.6">
+<line x1="0" y1="0" x2="0" y2="360"/>
+<line x1="40" y1="0" x2="40" y2="360"/>
+<line x1="80" y1="0" x2="80" y2="360"/>
+<line x1="120" y1="0" x2="120" y2="360"/>
+<line x1="160" y1="0" x2="160" y2="360"/>
+<line x1="200" y1="0" x2="200" y2="360"/>
+<line x1="240" y1="0" x2="240" y2="360"/>
+<line x1="280" y1="0" x2="280" y2="360"/>
+<line x1="320" y1="0" x2="320" y2="360"/>
+<line x1="360" y1="0" x2="360" y2="360"/>
+<line x1="0" y1="0" x2="360" y2="0"/>
+<line x1="0" y1="40" x2="360" y2="40"/>
+<line x1="0" y1="80" x2="360" y2="80"/>
+<line x1="0" y1="120" x2="360" y2="120"/>
+<line x1="0" y1="160" x2="360" y2="160"/>
+<line x1="0" y1="200" x2="360" y2="200"/>
+<line x1="0" y1="240" x2="360" y2="240"/>
+<line x1="0" y1="280" x2="360" y2="280"/>
+<line x1="0" y1="320" x2="360" y2="320"/>
+<line x1="0" y1="360" x2="360" y2="360"/>
+</g>
+<g id="connections">
+<line x1="285.12" y1="336.28" x2="156.82" y2="304.20" stroke="#2F6FB3" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="156.82,304.20 165.57,302.11 163.55,310.17" fill="#2F6FB3"/>
+</g>
+<g id="objects" stroke="#25333D" stroke-width="1.6">
+<rect id="obj_0" fill="#2E8B57" data-shape="square" data-color="green" data-grid-x="7" data-grid-y="8" data-size="2" x="286.6666666666667" y="326.6666666666667" width="26.666666666666668" height="26.666666666666668" rx="2"/>
+<polygon id="obj_1" fill="#E0B526" data-shape="star" data-color="yellow" data-grid-x="3" data-grid-y="7" data-size="2" points="140.00,286.67 143.37,295.36 152.68,295.88 145.45,301.77 147.84,310.79 140.00,305.73 132.16,310.79 134.55,301.77 127.32,295.88 136.63,295.36"/>
+</g>
+</svg>

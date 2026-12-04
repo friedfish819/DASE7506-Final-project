@@ -1,0 +1,47 @@
+{
+  "status": "pass",
+  "pdf": "DASE7506_StudentID_FullName.pdf",
+  "total_pages": 8,
+  "main_text_pages": 8,
+  "references_page": 8,
+  "cited_references": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "placeholders": {
+    "github_url": "[PUBLIC GITHUB URL TO BE INSERTED]",
+    "student_ids": [
+      "[Student ID]",
+      "[Student ID]",
+      "[Student ID]"
+    ]
+  },
+  "fonts": [
+    "AAAAAA+MicrosoftYaHei-0",
+    "AAAAAA+MicrosoftYaHei-Bold-0",
+    "AAAAAA+TimesNewRomanPS-BoldMT",
+    "AAAAAA+TimesNewRomanPS-ItalicMT",
+    "AAAAAA+TimesNewRomanPSMT",
+    "AAAAAB+MicrosoftYaHei-0",
+    "Courier",
+    "Helvetica"
+  ]
+}

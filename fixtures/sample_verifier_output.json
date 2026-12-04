@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "sample_case",
+  "global_score": 0.78,
+  "constraints": [
+    {
+      "constraint_id": "count_4",
+      "kind": "object_count",
+      "satisfied": true,
+      "confidence": 0.95,
+      "object_ids": [
+        "obj_0",
+        "obj_1",
+        "obj_2",
+        "obj_3"
+      ],
+      "relation_ids": [],
+      "evidence": null
+    },
+    {
+      "constraint_id": "red_circle_obj_0",
+      "kind": "color",
+      "satisfied": true,
+      "confidence": 0.93,
+      "object_ids": [
+        "obj_0"
+      ],
+      "relation_ids": [],
+      "evidence": {
+        "region": "obj_0"
+      }
+    },
+    {
+      "constraint_id": "blue_right_of_red",
+      "kind": "spatial_relation",
+      "satisfied": true,
+      "confidence": 0.87,
+      "object_ids": [
+        "obj_0",
+        "obj_1"
+      ],
+      "relation_ids": [],
+      "evidence": null
+    },
+    {
+      "constraint_id": "green_triangle_left_of_red",
+      "kind": "spatial_relation",
+      "satisfied": false,
+      "confidence": 0.81,
+      "object_ids": [
+        "obj_0",
+        "obj_2"
+      ],
+      "relation_ids": [],
+      "evidence": {
+        "region": "obj_2"
+      }
+    },
+    {
+      "constraint_id": "arrow_red_to_blue",
+      "kind": "connection",
+      "satisfied": true,
+      "confidence": 0.89,
+      "object_ids": [
+        "obj_0",
+        "obj_1"
+      ],
+      "relation_ids": [
+        "rel_0"
+      ],
+      "evidence": null
+    }
+  ],
+  "heatmap_ref": null,
+  "calibrated": true
+}

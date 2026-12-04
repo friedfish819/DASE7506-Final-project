@@ -1,0 +1,61 @@
+{
+  "status": "complete",
+  "device": "cpu",
+  "parameter_count": 825728,
+  "vocabulary_size": 61,
+  "train_records": 24000,
+  "validation_records": 2500,
+  "epochs": 2,
+  "best_validation_loss": 0.25397963672876356,
+  "validation_loss_definition": "connection-weighted cross entropy; comparable only within the connection-weighted fine-tuning stage",
+  "checkpoint_selection": "epoch 2; the validated last.pt was promoted to best.pt after semantic constraint evaluation",
+  "selection_note": "The unweighted stage loss 0.24044291004538537 is not comparable to this weighted metric and is retained in training_summary_full_4ep.json as historical evidence.",
+  "elapsed_seconds": 672.7078248999314,
+  "model_config": {
+    "vocab_size": 61,
+    "max_seq_len": 192,
+    "d_model": 128,
+    "n_heads": 4,
+    "n_layers": 4,
+    "d_ff": 512,
+    "dropout": 0.1,
+    "tie_embeddings": true
+  },
+  "training_config": {
+    "seed": 7506,
+    "epochs": 2,
+    "batch_size": 128,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.01,
+    "warmup_steps": 200,
+    "gradient_clip": 1.0,
+    "label_smoothing": 0.02,
+    "connection_loss_weight": 4.0,
+    "num_workers": 0,
+    "num_threads": 8,
+    "log_every": 100,
+    "max_train_samples": null,
+    "max_validation_samples": null
+  },
+  "resumed_from": "checkpoints/generator/best.pt",
+  "history": [
+    {
+      "epoch": 1,
+      "global_step": 188,
+      "train_loss": 0.3380358165248911,
+      "validation_loss": 0.2755534663796425,
+      "learning_rate": 0.0004725,
+      "elapsed_seconds": 343.98889969999436
+    },
+    {
+      "epoch": 2,
+      "global_step": 376,
+      "train_loss": 0.28756261284046986,
+      "validation_loss": 0.25397963672876356,
+      "learning_rate": 0.0,
+      "elapsed_seconds": 672.6967291999608
+    }
+  ],
+  "checkpoint_best": "checkpoints\\generator\\best.pt",
+  "checkpoint_last": "checkpoints\\generator\\last.pt"
+}

@@ -1,0 +1,49 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+Thumbs.db
+.DS_Store
+
+# Large generated data can be recreated from the checked-in generator.
+# Keep the manifest so reviewers can verify the expected files immediately.
+data/generated/*
+!data/generated/manifest.json
+
+# Temporary previews are not evidence. Frozen outputs belong in artifacts/.
+artifacts/tmp/
+artifacts/demo/chrome-profile/
+artifacts/demo/server_*.log
+paper/rendered/
+paper/chrome-qual/
+paper/figures/qualitative_trimmed.png
+
+# Optional local reruns of the frozen training lineage.
+checkpoints/repro/
+
+# Historical checkpoints are reproducible from the checked-in configurations.
+# The selected best.pt checkpoint for each model remains tracked.
+checkpoints/generator/best_8k_8ep.pt
+checkpoints/generator/best_connection_2ep.pt
+checkpoints/generator/best_full_4ep.pt
+checkpoints/generator/last*.pt
+checkpoints/verifier/best_baseline_64.pt
+checkpoints/verifier/best_position_aware_v1.pt
+checkpoints/verifier/best_position_local_v2.pt
+checkpoints/verifier/last*.pt
+
+# Development and tuning artifacts are not part of the final evidence set.
+artifacts/generator/eval_smoke.json
+artifacts/generator/validation_100_midstage.json
+artifacts/generator/validation_500*.json
+artifacts/verifier/validation_500*.json
+artifacts/verifier/id_test_500.json
+artifacts/agent/validation_10.json
+artifacts/agent/validation_100.json
+artifacts/agent/validation_100_stop*.json
+artifacts/agent/validation_500*.json
+artifacts/agent/tune_*.json
+artifacts/agent/compositional_200.json

@@ -1,0 +1,7 @@
+{
+  "temperature": 0.65,
+  "threshold": 0.745,
+  "sample_balanced_accuracy": 0.7827999999999999,
+  "validation_bce_uncalibrated": 0.12035004105643078,
+  "validation_bce_calibrated": 0.09957121400116696
+}

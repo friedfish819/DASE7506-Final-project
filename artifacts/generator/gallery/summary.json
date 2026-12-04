@@ -1,0 +1,1127 @@
+[
+  {
+    "case_id": "val_000000",
+    "valid": true,
+    "all_constraints": true,
+    "checks": [
+      {
+        "constraint_id": "count_2",
+        "kind": "object_count",
+        "satisfied": true,
+        "reason": "count=2, expected=2"
+      },
+      {
+        "constraint_id": "shape_obj_0",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=triangle, expected=triangle"
+      },
+      {
+        "constraint_id": "color_obj_0",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=green, expected=green"
+      },
+      {
+        "constraint_id": "size_obj_0",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=1, expected=1"
+      },
+      {
+        "constraint_id": "position_obj_0",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(0,0), expected=(0,0)"
+      },
+      {
+        "constraint_id": "shape_obj_1",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=star, expected=star"
+      },
+      {
+        "constraint_id": "color_obj_1",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=blue, expected=blue"
+      },
+      {
+        "constraint_id": "size_obj_1",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=2, expected=2"
+      },
+      {
+        "constraint_id": "position_obj_1",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(2,4), expected=(2,4)"
+      },
+      {
+        "constraint_id": "spatial_obj_1_obj_0_below",
+        "kind": "spatial_relation",
+        "satisfied": true,
+        "reason": "obj_1 at (2,4), obj_0 at (0,0), relation=below"
+      },
+      {
+        "constraint_id": "connection_obj_0_obj_1_yellow_arrow",
+        "kind": "connection",
+        "satisfied": true,
+        "reason": "connection obj_0->obj_1 yellow arrow found"
+      }
+    ],
+    "generated_tokens": [
+      "<BOS>",
+      "ADD",
+      "triangle",
+      "green",
+      "0",
+      "0",
+      "1",
+      "ADD",
+      "star",
+      "blue",
+      "2",
+      "4",
+      "2",
+      "CONNECT",
+      "0",
+      "1",
+      "yellow",
+      "arrow",
+      "<EOS>"
+    ]
+  },
+  {
+    "case_id": "val_000001",
+    "valid": true,
+    "all_constraints": true,
+    "checks": [
+      {
+        "constraint_id": "count_2",
+        "kind": "object_count",
+        "satisfied": true,
+        "reason": "count=2, expected=2"
+      },
+      {
+        "constraint_id": "shape_obj_0",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=square, expected=square"
+      },
+      {
+        "constraint_id": "color_obj_0",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=blue, expected=blue"
+      },
+      {
+        "constraint_id": "size_obj_0",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=1, expected=1"
+      },
+      {
+        "constraint_id": "position_obj_0",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(6,5), expected=(6,5)"
+      },
+      {
+        "constraint_id": "shape_obj_1",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=circle, expected=circle"
+      },
+      {
+        "constraint_id": "color_obj_1",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=red, expected=red"
+      },
+      {
+        "constraint_id": "size_obj_1",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=1, expected=1"
+      },
+      {
+        "constraint_id": "position_obj_1",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(2,5), expected=(2,5)"
+      },
+      {
+        "constraint_id": "spatial_obj_0_obj_1_right_of",
+        "kind": "spatial_relation",
+        "satisfied": true,
+        "reason": "obj_0 at (6,5), obj_1 at (2,5), relation=right_of"
+      },
+      {
+        "constraint_id": "connection_obj_0_obj_1_green_arrow",
+        "kind": "connection",
+        "satisfied": true,
+        "reason": "connection obj_0->obj_1 green arrow found"
+      }
+    ],
+    "generated_tokens": [
+      "<BOS>",
+      "ADD",
+      "square",
+      "blue",
+      "6",
+      "5",
+      "1",
+      "ADD",
+      "circle",
+      "red",
+      "2",
+      "5",
+      "1",
+      "CONNECT",
+      "0",
+      "1",
+      "green",
+      "arrow",
+      "<EOS>"
+    ]
+  },
+  {
+    "case_id": "val_000002",
+    "valid": true,
+    "all_constraints": true,
+    "checks": [
+      {
+        "constraint_id": "count_2",
+        "kind": "object_count",
+        "satisfied": true,
+        "reason": "count=2, expected=2"
+      },
+      {
+        "constraint_id": "shape_obj_0",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=square, expected=square"
+      },
+      {
+        "constraint_id": "color_obj_0",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=green, expected=green"
+      },
+      {
+        "constraint_id": "size_obj_0",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=2, expected=2"
+      },
+      {
+        "constraint_id": "position_obj_0",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(7,8), expected=(7,8)"
+      },
+      {
+        "constraint_id": "shape_obj_1",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=star, expected=star"
+      },
+      {
+        "constraint_id": "color_obj_1",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=yellow, expected=yellow"
+      },
+      {
+        "constraint_id": "size_obj_1",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=2, expected=2"
+      },
+      {
+        "constraint_id": "position_obj_1",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(3,7), expected=(3,7)"
+      },
+      {
+        "constraint_id": "spatial_obj_1_obj_0_left_of",
+        "kind": "spatial_relation",
+        "satisfied": true,
+        "reason": "obj_1 at (3,7), obj_0 at (7,8), relation=left_of"
+      },
+      {
+        "constraint_id": "connection_obj_0_obj_1_blue_arrow",
+        "kind": "connection",
+        "satisfied": true,
+        "reason": "connection obj_0->obj_1 blue arrow found"
+      }
+    ],
+    "generated_tokens": [
+      "<BOS>",
+      "ADD",
+      "square",
+      "green",
+      "7",
+      "8",
+      "2",
+      "ADD",
+      "star",
+      "yellow",
+      "3",
+      "7",
+      "2",
+      "CONNECT",
+      "0",
+      "1",
+      "blue",
+      "arrow",
+      "<EOS>"
+    ]
+  },
+  {
+    "case_id": "val_000003",
+    "valid": true,
+    "all_constraints": false,
+    "checks": [
+      {
+        "constraint_id": "count_2",
+        "kind": "object_count",
+        "satisfied": true,
+        "reason": "count=2, expected=2"
+      },
+      {
+        "constraint_id": "shape_obj_0",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=triangle, expected=triangle"
+      },
+      {
+        "constraint_id": "color_obj_0",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=green, expected=green"
+      },
+      {
+        "constraint_id": "size_obj_0",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=2, expected=2"
+      },
+      {
+        "constraint_id": "position_obj_0",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(8,2), expected=(8,2)"
+      },
+      {
+        "constraint_id": "shape_obj_1",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=square, expected=square"
+      },
+      {
+        "constraint_id": "color_obj_1",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=red, expected=red"
+      },
+      {
+        "constraint_id": "size_obj_1",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=2, expected=2"
+      },
+      {
+        "constraint_id": "position_obj_1",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(1,6), expected=(1,6)"
+      },
+      {
+        "constraint_id": "spatial_obj_0_obj_1_right_of",
+        "kind": "spatial_relation",
+        "satisfied": true,
+        "reason": "obj_0 at (8,2), obj_1 at (1,6), relation=right_of"
+      },
+      {
+        "constraint_id": "connection_obj_0_obj_1_red_line",
+        "kind": "connection",
+        "satisfied": false,
+        "reason": "connection obj_0->obj_1 red line missing"
+      }
+    ],
+    "generated_tokens": [
+      "<BOS>",
+      "ADD",
+      "triangle",
+      "green",
+      "8",
+      "2",
+      "2",
+      "ADD",
+      "square",
+      "red",
+      "1",
+      "6",
+      "2",
+      "CONNECT",
+      "0",
+      "1",
+      "red",
+      "arrow",
+      "<EOS>"
+    ]
+  },
+  {
+    "case_id": "val_000004",
+    "valid": true,
+    "all_constraints": true,
+    "checks": [
+      {
+        "constraint_id": "count_2",
+        "kind": "object_count",
+        "satisfied": true,
+        "reason": "count=2, expected=2"
+      },
+      {
+        "constraint_id": "shape_obj_0",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=square, expected=square"
+      },
+      {
+        "constraint_id": "color_obj_0",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=green, expected=green"
+      },
+      {
+        "constraint_id": "size_obj_0",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=1, expected=1"
+      },
+      {
+        "constraint_id": "position_obj_0",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(3,3), expected=(3,3)"
+      },
+      {
+        "constraint_id": "shape_obj_1",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=triangle, expected=triangle"
+      },
+      {
+        "constraint_id": "color_obj_1",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=yellow, expected=yellow"
+      },
+      {
+        "constraint_id": "size_obj_1",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=2, expected=2"
+      },
+      {
+        "constraint_id": "position_obj_1",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(5,3), expected=(5,3)"
+      },
+      {
+        "constraint_id": "spatial_obj_1_obj_0_right_of",
+        "kind": "spatial_relation",
+        "satisfied": true,
+        "reason": "obj_1 at (5,3), obj_0 at (3,3), relation=right_of"
+      }
+    ],
+    "generated_tokens": [
+      "<BOS>",
+      "ADD",
+      "square",
+      "green",
+      "3",
+      "3",
+      "1",
+      "ADD",
+      "triangle",
+      "yellow",
+      "5",
+      "3",
+      "2",
+      "<EOS>"
+    ]
+  },
+  {
+    "case_id": "val_000005",
+    "valid": true,
+    "all_constraints": true,
+    "checks": [
+      {
+        "constraint_id": "count_2",
+        "kind": "object_count",
+        "satisfied": true,
+        "reason": "count=2, expected=2"
+      },
+      {
+        "constraint_id": "shape_obj_0",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=star, expected=star"
+      },
+      {
+        "constraint_id": "color_obj_0",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=blue, expected=blue"
+      },
+      {
+        "constraint_id": "size_obj_0",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=2, expected=2"
+      },
+      {
+        "constraint_id": "position_obj_0",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(1,2), expected=(1,2)"
+      },
+      {
+        "constraint_id": "shape_obj_1",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=square, expected=square"
+      },
+      {
+        "constraint_id": "color_obj_1",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=green, expected=green"
+      },
+      {
+        "constraint_id": "size_obj_1",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=1, expected=1"
+      },
+      {
+        "constraint_id": "position_obj_1",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(0,8), expected=(0,8)"
+      },
+      {
+        "constraint_id": "spatial_obj_0_obj_1_right_of",
+        "kind": "spatial_relation",
+        "satisfied": true,
+        "reason": "obj_0 at (1,2), obj_1 at (0,8), relation=right_of"
+      }
+    ],
+    "generated_tokens": [
+      "<BOS>",
+      "ADD",
+      "star",
+      "blue",
+      "1",
+      "2",
+      "2",
+      "ADD",
+      "square",
+      "green",
+      "0",
+      "8",
+      "1",
+      "<EOS>"
+    ]
+  },
+  {
+    "case_id": "val_000006",
+    "valid": true,
+    "all_constraints": true,
+    "checks": [
+      {
+        "constraint_id": "count_2",
+        "kind": "object_count",
+        "satisfied": true,
+        "reason": "count=2, expected=2"
+      },
+      {
+        "constraint_id": "shape_obj_0",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=circle, expected=circle"
+      },
+      {
+        "constraint_id": "color_obj_0",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=blue, expected=blue"
+      },
+      {
+        "constraint_id": "size_obj_0",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=1, expected=1"
+      },
+      {
+        "constraint_id": "position_obj_0",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(4,2), expected=(4,2)"
+      },
+      {
+        "constraint_id": "shape_obj_1",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=triangle, expected=triangle"
+      },
+      {
+        "constraint_id": "color_obj_1",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=red, expected=red"
+      },
+      {
+        "constraint_id": "size_obj_1",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=2, expected=2"
+      },
+      {
+        "constraint_id": "position_obj_1",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(8,7), expected=(8,7)"
+      },
+      {
+        "constraint_id": "spatial_obj_0_obj_1_above",
+        "kind": "spatial_relation",
+        "satisfied": true,
+        "reason": "obj_0 at (4,2), obj_1 at (8,7), relation=above"
+      }
+    ],
+    "generated_tokens": [
+      "<BOS>",
+      "ADD",
+      "circle",
+      "blue",
+      "4",
+      "2",
+      "1",
+      "ADD",
+      "triangle",
+      "red",
+      "8",
+      "7",
+      "2",
+      "<EOS>"
+    ]
+  },
+  {
+    "case_id": "val_000007",
+    "valid": true,
+    "all_constraints": true,
+    "checks": [
+      {
+        "constraint_id": "count_3",
+        "kind": "object_count",
+        "satisfied": true,
+        "reason": "count=3, expected=3"
+      },
+      {
+        "constraint_id": "shape_obj_0",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=triangle, expected=triangle"
+      },
+      {
+        "constraint_id": "color_obj_0",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=red, expected=red"
+      },
+      {
+        "constraint_id": "size_obj_0",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=2, expected=2"
+      },
+      {
+        "constraint_id": "position_obj_0",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(1,8), expected=(1,8)"
+      },
+      {
+        "constraint_id": "shape_obj_1",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=square, expected=square"
+      },
+      {
+        "constraint_id": "color_obj_1",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=blue, expected=blue"
+      },
+      {
+        "constraint_id": "size_obj_1",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=2, expected=2"
+      },
+      {
+        "constraint_id": "position_obj_1",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(5,7), expected=(5,7)"
+      },
+      {
+        "constraint_id": "shape_obj_2",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=star, expected=star"
+      },
+      {
+        "constraint_id": "color_obj_2",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=green, expected=green"
+      },
+      {
+        "constraint_id": "size_obj_2",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=1, expected=1"
+      },
+      {
+        "constraint_id": "position_obj_2",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(4,0), expected=(4,0)"
+      },
+      {
+        "constraint_id": "spatial_obj_0_obj_1_below",
+        "kind": "spatial_relation",
+        "satisfied": true,
+        "reason": "obj_0 at (1,8), obj_1 at (5,7), relation=below"
+      },
+      {
+        "constraint_id": "connection_obj_0_obj_2_yellow_arrow",
+        "kind": "connection",
+        "satisfied": true,
+        "reason": "connection obj_0->obj_2 yellow arrow found"
+      }
+    ],
+    "generated_tokens": [
+      "<BOS>",
+      "ADD",
+      "triangle",
+      "red",
+      "1",
+      "8",
+      "2",
+      "ADD",
+      "square",
+      "blue",
+      "5",
+      "7",
+      "2",
+      "ADD",
+      "star",
+      "green",
+      "4",
+      "0",
+      "1",
+      "CONNECT",
+      "0",
+      "2",
+      "yellow",
+      "arrow",
+      "<EOS>"
+    ]
+  },
+  {
+    "case_id": "val_000008",
+    "valid": true,
+    "all_constraints": true,
+    "checks": [
+      {
+        "constraint_id": "count_2",
+        "kind": "object_count",
+        "satisfied": true,
+        "reason": "count=2, expected=2"
+      },
+      {
+        "constraint_id": "shape_obj_0",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=square, expected=square"
+      },
+      {
+        "constraint_id": "color_obj_0",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=red, expected=red"
+      },
+      {
+        "constraint_id": "size_obj_0",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=1, expected=1"
+      },
+      {
+        "constraint_id": "position_obj_0",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(7,6), expected=(7,6)"
+      },
+      {
+        "constraint_id": "shape_obj_1",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=star, expected=star"
+      },
+      {
+        "constraint_id": "color_obj_1",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=yellow, expected=yellow"
+      },
+      {
+        "constraint_id": "size_obj_1",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=1, expected=1"
+      },
+      {
+        "constraint_id": "position_obj_1",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(6,5), expected=(6,5)"
+      },
+      {
+        "constraint_id": "spatial_obj_1_obj_0_near",
+        "kind": "spatial_relation",
+        "satisfied": true,
+        "reason": "obj_1 at (6,5), obj_0 at (7,6), relation=near"
+      },
+      {
+        "constraint_id": "connection_obj_0_obj_1_red_arrow",
+        "kind": "connection",
+        "satisfied": true,
+        "reason": "connection obj_0->obj_1 red arrow found"
+      }
+    ],
+    "generated_tokens": [
+      "<BOS>",
+      "ADD",
+      "square",
+      "red",
+      "7",
+      "6",
+      "1",
+      "ADD",
+      "star",
+      "yellow",
+      "6",
+      "5",
+      "1",
+      "CONNECT",
+      "0",
+      "1",
+      "red",
+      "arrow",
+      "<EOS>"
+    ]
+  },
+  {
+    "case_id": "val_000009",
+    "valid": true,
+    "all_constraints": true,
+    "checks": [
+      {
+        "constraint_id": "count_2",
+        "kind": "object_count",
+        "satisfied": true,
+        "reason": "count=2, expected=2"
+      },
+      {
+        "constraint_id": "shape_obj_0",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=square, expected=square"
+      },
+      {
+        "constraint_id": "color_obj_0",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=red, expected=red"
+      },
+      {
+        "constraint_id": "size_obj_0",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=2, expected=2"
+      },
+      {
+        "constraint_id": "position_obj_0",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(6,6), expected=(6,6)"
+      },
+      {
+        "constraint_id": "shape_obj_1",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=circle, expected=circle"
+      },
+      {
+        "constraint_id": "color_obj_1",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=blue, expected=blue"
+      },
+      {
+        "constraint_id": "size_obj_1",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=1, expected=1"
+      },
+      {
+        "constraint_id": "position_obj_1",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(3,2), expected=(3,2)"
+      },
+      {
+        "constraint_id": "spatial_obj_1_obj_0_left_of",
+        "kind": "spatial_relation",
+        "satisfied": true,
+        "reason": "obj_1 at (3,2), obj_0 at (6,6), relation=left_of"
+      },
+      {
+        "constraint_id": "connection_obj_0_obj_1_yellow_arrow",
+        "kind": "connection",
+        "satisfied": true,
+        "reason": "connection obj_0->obj_1 yellow arrow found"
+      }
+    ],
+    "generated_tokens": [
+      "<BOS>",
+      "ADD",
+      "square",
+      "red",
+      "6",
+      "6",
+      "2",
+      "ADD",
+      "circle",
+      "blue",
+      "3",
+      "2",
+      "1",
+      "CONNECT",
+      "0",
+      "1",
+      "yellow",
+      "arrow",
+      "<EOS>"
+    ]
+  },
+  {
+    "case_id": "val_000010",
+    "valid": true,
+    "all_constraints": true,
+    "checks": [
+      {
+        "constraint_id": "count_2",
+        "kind": "object_count",
+        "satisfied": true,
+        "reason": "count=2, expected=2"
+      },
+      {
+        "constraint_id": "shape_obj_0",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=star, expected=star"
+      },
+      {
+        "constraint_id": "color_obj_0",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=blue, expected=blue"
+      },
+      {
+        "constraint_id": "size_obj_0",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=1, expected=1"
+      },
+      {
+        "constraint_id": "position_obj_0",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(4,1), expected=(4,1)"
+      },
+      {
+        "constraint_id": "shape_obj_1",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=star, expected=star"
+      },
+      {
+        "constraint_id": "color_obj_1",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=green, expected=green"
+      },
+      {
+        "constraint_id": "size_obj_1",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=1, expected=1"
+      },
+      {
+        "constraint_id": "position_obj_1",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(7,1), expected=(7,1)"
+      },
+      {
+        "constraint_id": "spatial_obj_1_obj_0_right_of",
+        "kind": "spatial_relation",
+        "satisfied": true,
+        "reason": "obj_1 at (7,1), obj_0 at (4,1), relation=right_of"
+      },
+      {
+        "constraint_id": "connection_obj_0_obj_1_red_arrow",
+        "kind": "connection",
+        "satisfied": true,
+        "reason": "connection obj_0->obj_1 red arrow found"
+      }
+    ],
+    "generated_tokens": [
+      "<BOS>",
+      "ADD",
+      "star",
+      "blue",
+      "4",
+      "1",
+      "1",
+      "ADD",
+      "star",
+      "green",
+      "7",
+      "1",
+      "1",
+      "CONNECT",
+      "0",
+      "1",
+      "red",
+      "arrow",
+      "<EOS>"
+    ]
+  },
+  {
+    "case_id": "val_000011",
+    "valid": true,
+    "all_constraints": true,
+    "checks": [
+      {
+        "constraint_id": "count_2",
+        "kind": "object_count",
+        "satisfied": true,
+        "reason": "count=2, expected=2"
+      },
+      {
+        "constraint_id": "shape_obj_0",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=star, expected=star"
+      },
+      {
+        "constraint_id": "color_obj_0",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=green, expected=green"
+      },
+      {
+        "constraint_id": "size_obj_0",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=2, expected=2"
+      },
+      {
+        "constraint_id": "position_obj_0",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(8,2), expected=(8,2)"
+      },
+      {
+        "constraint_id": "shape_obj_1",
+        "kind": "shape",
+        "satisfied": true,
+        "reason": "shape=square, expected=square"
+      },
+      {
+        "constraint_id": "color_obj_1",
+        "kind": "color",
+        "satisfied": true,
+        "reason": "color=red, expected=red"
+      },
+      {
+        "constraint_id": "size_obj_1",
+        "kind": "size",
+        "satisfied": true,
+        "reason": "size=2, expected=2"
+      },
+      {
+        "constraint_id": "position_obj_1",
+        "kind": "position",
+        "satisfied": true,
+        "reason": "position=(7,5), expected=(7,5)"
+      },
+      {
+        "constraint_id": "spatial_obj_0_obj_1_above",
+        "kind": "spatial_relation",
+        "satisfied": true,
+        "reason": "obj_0 at (8,2), obj_1 at (7,5), relation=above"
+      },
+      {
+        "constraint_id": "connection_obj_0_obj_1_blue_arrow",
+        "kind": "connection",
+        "satisfied": true,
+        "reason": "connection obj_0->obj_1 blue arrow found"
+      }
+    ],
+    "generated_tokens": [
+      "<BOS>",
+      "ADD",
+      "star",
+      "green",
+      "8",
+      "2",
+      "2",
+      "ADD",
+      "square",
+      "red",
+      "7",
+      "5",
+      "2",
+      "CONNECT",
+      "0",
+      "1",
+      "blue",
+      "arrow",
+      "<EOS>"
+    ]
+  }
+]

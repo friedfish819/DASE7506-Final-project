@@ -1,0 +1,215 @@
+{
+  "dataset_version": "0.1.1",
+  "schema_version": "1.0.0",
+  "generator_seed": 7506,
+  "seed_policy": {
+    "train": 7506001,
+    "validation": 7506002,
+    "id_test": 7506003,
+    "compositional": 7506004
+  },
+  "generation_command": "python scripts/generate_data.py",
+  "generated_at_utc": "2026-12-04T08:21:49.917457+00:00",
+  "config_sha256": "6c470ec9c81b0bf9be34797f7ae7b9821ee625d18f03e8eb05fbfbcbeeb254ae",
+  "split_counts": {
+    "train": 24000,
+    "validation": 2500,
+    "id_test": 2500,
+    "compositional": 1000
+  },
+  "statistics": {
+    "train": {
+      "object_count_histogram": {
+        "1": 1930,
+        "2": 12550,
+        "3": 6418,
+        "4": 3102
+      },
+      "connection_count_histogram": {
+        "0": 6398,
+        "1": 15694,
+        "2": 1908
+      },
+      "constraint_kind_histogram": {
+        "color": 58692,
+        "connection": 19510,
+        "object_count": 24000,
+        "position": 58692,
+        "shape": 58692,
+        "size": 58692,
+        "spatial_relation": 22070
+      },
+      "instruction_chars": {
+        "mean": 229.97820833333333,
+        "min": 84,
+        "max": 395
+      },
+      "program_token_count": {
+        "mean": 20.737583333333333,
+        "min": 8,
+        "max": 36
+      },
+      "ood_tag_count": 0
+    },
+    "validation": {
+      "object_count_histogram": {
+        "1": 3,
+        "2": 1474,
+        "3": 670,
+        "4": 353
+      },
+      "connection_count_histogram": {
+        "0": 487,
+        "1": 1810,
+        "2": 203
+      },
+      "constraint_kind_histogram": {
+        "color": 6373,
+        "connection": 2216,
+        "object_count": 2500,
+        "position": 6373,
+        "shape": 6373,
+        "size": 6373,
+        "spatial_relation": 2497
+      },
+      "instruction_chars": {
+        "mean": 240.4796,
+        "min": 92,
+        "max": 386
+      },
+      "program_token_count": {
+        "mean": 21.7272,
+        "min": 8,
+        "max": 36
+      },
+      "ood_tag_count": 0
+    },
+    "id_test": {
+      "object_count_histogram": {
+        "1": 5,
+        "2": 1439,
+        "3": 676,
+        "4": 380
+      },
+      "connection_count_histogram": {
+        "0": 470,
+        "1": 1822,
+        "2": 208
+      },
+      "constraint_kind_histogram": {
+        "color": 6431,
+        "connection": 2238,
+        "object_count": 2500,
+        "position": 6431,
+        "shape": 6431,
+        "size": 6431,
+        "spatial_relation": 2495
+      },
+      "instruction_chars": {
+        "mean": 242.154,
+        "min": 87,
+        "max": 382
+      },
+      "program_token_count": {
+        "mean": 21.9104,
+        "min": 8,
+        "max": 36
+      },
+      "ood_tag_count": 0
+    },
+    "compositional": {
+      "object_count_histogram": {
+        "3": 655,
+        "4": 345
+      },
+      "connection_count_histogram": {
+        "0": 191,
+        "1": 609,
+        "2": 200
+      },
+      "constraint_kind_histogram": {
+        "color": 3345,
+        "connection": 1009,
+        "object_count": 1000,
+        "position": 3345,
+        "shape": 3345,
+        "size": 3345,
+        "spatial_relation": 1000
+      },
+      "instruction_chars": {
+        "mean": 283.793,
+        "min": 196,
+        "max": 388
+      },
+      "program_token_count": {
+        "mean": 27.115,
+        "min": 20,
+        "max": 36
+      },
+      "ood_tag_count": 1459
+    }
+  },
+  "data_checks": {
+    "total_records": 30000,
+    "unique_instructions": 30000,
+    "unique_programs": 30000,
+    "cross_split_instruction_duplicates": 0,
+    "cross_split_program_duplicates": 0,
+    "train_validation_compositional_pair_leaks": 0
+  },
+  "files": {
+    "compositional.inputs": {
+      "path": "data/generated/compositional.inputs.jsonl",
+      "sha256": "6a3a268e71336e283015985bf9c543a12878e84cf771e590fc0f9cfb58ab821c",
+      "bytes": 1950495
+    },
+    "compositional.targets": {
+      "path": "data/generated/compositional.targets.jsonl",
+      "sha256": "59fb00e823ba1807e39a2495fcc5ffb3fc51dfc6fbd21854b3e93d994a0c52b6",
+      "bytes": 522123
+    },
+    "id_test.inputs": {
+      "path": "data/generated/id_test.inputs.jsonl",
+      "sha256": "f42c0a340ba3516344985361ed1e1289d8b599c38e92effc923a83f0115a2d38",
+      "bytes": 4019227
+    },
+    "id_test.targets": {
+      "path": "data/generated/id_test.targets.jsonl",
+      "sha256": "b3d98f4690ad3668e0ac4778ae09fe3fca5bd2cd97c19de49ccd7a657a438dab",
+      "bytes": 1033594
+    },
+    "train.inputs": {
+      "path": "data/generated/train.jsonl",
+      "sha256": "bfe90f0891d119e97eb43255b3f28c9027fd2db5fd13a27d8a04478024750807",
+      "bytes": 48759586
+    },
+    "train.targets": {
+      "path": "data/generated/train.jsonl",
+      "sha256": "bfe90f0891d119e97eb43255b3f28c9027fd2db5fd13a27d8a04478024750807",
+      "bytes": 48759586
+    },
+    "validation.inputs": {
+      "path": "data/generated/validation.jsonl",
+      "sha256": "d4f2138d732f90541460f137760c48d150b24a87a3c6cc99aaed6449cc1dfbb4",
+      "bytes": 5300665
+    },
+    "validation.targets": {
+      "path": "data/generated/validation.jsonl",
+      "sha256": "d4f2138d732f90541460f137760c48d150b24a87a3c6cc99aaed6449cc1dfbb4",
+      "bytes": 5300665
+    }
+  },
+  "tracked_samples": {
+    "compositional": {
+      "path": "data/samples/compositional_10.jsonl",
+      "sha256": "d497a3018657a1d16d20728126843989ec42fc8ed6af2b4dd478348b1ad0ad8b",
+      "bytes": 26270
+    },
+    "validation": {
+      "path": "data/samples/validation_20.jsonl",
+      "sha256": "5b1de926516ee24c27d0acad36199dce673958b216ea160d2c24248caa15a363",
+      "bytes": 39589
+    }
+  },
+  "preview": "artifacts/generator/data_preview/preview/index.html"
+}

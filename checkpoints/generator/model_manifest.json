@@ -1,0 +1,125 @@
+{
+  "format_version": "1",
+  "schema_version": "1.0.0",
+  "owner": "Member A",
+  "selected_checkpoint": {
+    "path": "checkpoints/generator/best.pt",
+    "sha256": "c9d01123025eec45c3bc8432a9dec725c3ac0c6db08c1e0101994262750c87fd",
+    "bytes": 3324921,
+    "epoch_in_selected_stage": 2,
+    "connection_weighted_validation_loss": 0.25397963672876356
+  },
+  "model": {
+    "type": "decoder_only_transformer",
+    "parameters": 825728,
+    "vocab_size": 61,
+    "max_seq_len": 192,
+    "d_model": 128,
+    "n_heads": 4,
+    "n_layers": 4,
+    "d_ff": 512,
+    "dropout": 0.1,
+    "initialization": "random",
+    "pretrained_weights": false
+  },
+  "training_lineage": [
+    {
+      "stage": "stage1",
+      "train_samples": 8000,
+      "epochs": 8,
+      "learning_rate": 0.001,
+      "connection_loss_weight": 1.0,
+      "validation_loss": 0.7055235266685486,
+      "checkpoint": "checkpoints/generator/best_8k_8ep.pt",
+      "summary": "checkpoints/generator/training_summary_8k_8ep.json"
+    },
+    {
+      "stage": "stage2_full_data",
+      "initialized_from": "stage1",
+      "train_samples": 24000,
+      "epochs": 4,
+      "learning_rate": 0.0006,
+      "connection_loss_weight": 1.0,
+      "validation_loss": 0.24044291004538537,
+      "checkpoint": "checkpoints/generator/best_full_4ep.pt",
+      "summary": "checkpoints/generator/training_summary_full_4ep.json"
+    },
+    {
+      "stage": "stage3_connection_weighted",
+      "initialized_from": "stage2",
+      "train_samples": 24000,
+      "epochs": 2,
+      "learning_rate": 0.0005,
+      "connection_loss_weight": 4.0,
+      "validation_loss": 0.25397963672876356,
+      "checkpoint": "checkpoints/generator/best_connection_2ep.pt",
+      "summary": "checkpoints/generator/training_summary_connection_2ep.json"
+    }
+  ],
+  "data": {
+    "manifest": "data/generated/manifest.json",
+    "manifest_sha256": "831ee9bc87d5ace859fab27d174f7f19fb14a9037b985f518d752280363b5396",
+    "dataset_version": "0.1.1",
+    "train": 24000,
+    "validation": 2500,
+    "id_test": 2500,
+    "compositional": 1000
+  },
+  "evaluation": {
+    "validation_full": {
+      "examples": 2500,
+      "valid_program_rate": 1.0,
+      "exact_program_rate": 0.5796,
+      "all_constraints_rate": 0.58,
+      "constraint_accuracy_by_kind": {
+        "color": 0.9998430880276165,
+        "connection": 0.5040613718411552,
+        "object_count": 0.9996,
+        "position": 0.9998430880276165,
+        "shape": 0.9998430880276165,
+        "size": 0.999686176055233,
+        "spatial_relation": 1.0
+      },
+      "artifact": "artifacts/generator/validation_full.json"
+    },
+    "compositional_full": {
+      "examples": 1000,
+      "valid_program_rate": 1.0,
+      "exact_program_rate": 0.442,
+      "all_constraints_rate": 0.442,
+      "constraint_accuracy_by_kind": {
+        "color": 0.9491778774289985,
+        "connection": 0.4717542120911794,
+        "object_count": 1.0,
+        "position": 1.0,
+        "shape": 1.0,
+        "size": 0.9991031390134525,
+        "spatial_relation": 1.0
+      },
+      "artifact": "artifacts/generator/compositional_full.json"
+    },
+    "id_test_500": {
+      "examples": 500,
+      "valid_program_rate": 1.0,
+      "exact_program_rate": 0.568,
+      "all_constraints_rate": 0.568,
+      "constraint_accuracy_by_kind": {
+        "color": 0.9582985821517932,
+        "connection": 0.504424778761062,
+        "object_count": 1.0,
+        "position": 1.0,
+        "shape": 1.0,
+        "size": 1.0,
+        "spatial_relation": 1.0
+      },
+      "artifact": "artifacts/generator/id_test_500.json"
+    }
+  },
+  "reproduce": {
+    "data": "python scripts/generate_data.py",
+    "inference_check": "python scripts/check_member_a.py --limit 50",
+    "full_validation": "python scripts/evaluate_generator.py --split validation --output artifacts/generator/validation_full.json",
+    "gallery": "python scripts/visualize_generator.py --split validation --limit 12"
+  },
+  "scope_limit": "The generator uses a controlled English scene language and explicit coordinates. Connection color/style/direction remains the main error source."
+}

@@ -1,0 +1,4 @@
+# Member A training and checkpoint inference.
+torch==2.7.1
+numpy==2.5.3
+Pillow==10.3.0

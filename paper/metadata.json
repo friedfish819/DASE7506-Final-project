@@ -1,0 +1,23 @@
+{
+  "title": "CanvasAgent: Closing the Loop Between Program Generation and Visual Verification for Vector Drawing",
+  "authors": [
+    {
+      "name": "Member A",
+      "student_id": "[Student ID]",
+      "email": "[Email]"
+    },
+    {
+      "name": "Member B",
+      "student_id": "[Student ID]",
+      "email": "[Email]"
+    },
+    {
+      "name": "Member C",
+      "student_id": "[Student ID]",
+      "email": "[Email]"
+    }
+  ],
+  "affiliation": "DASE7506 Course Project",
+  "department": "[Department / Institution]",
+  "github_url": "[PUBLIC GITHUB URL TO BE INSERTED]"
+}

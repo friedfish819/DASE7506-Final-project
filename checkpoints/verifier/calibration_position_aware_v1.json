@@ -1,0 +1,5 @@
+{
+  "temperature": 0.6000000000000001,
+  "validation_bce_uncalibrated": 0.22231514253872003,
+  "validation_bce_calibrated": 0.17616517560066688
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "sample_id": "val_000000:pos",
+    "case_id": "val_000000",
+    "is_negative": false,
+    "changed_kind": null,
+    "focus_constraint": "spatial_obj_1_obj_0_below",
+    "focus_probability": 0.8162144696550304,
+    "predicted_all_satisfied": true,
+    "true_all_satisfied": true
+  },
+  {
+    "sample_id": "val_000000:neg",
+    "case_id": "val_000000",
+    "is_negative": true,
+    "changed_kind": "size",
+    "focus_constraint": "size_obj_0",
+    "focus_probability": 0.03859130667271004,
+    "predicted_all_satisfied": false,
+    "true_all_satisfied": false
+  },
+  {
+    "sample_id": "val_000001:pos",
+    "case_id": "val_000001",
+    "is_negative": false,
+    "changed_kind": null,
+    "focus_constraint": "color_obj_0",
+    "focus_probability": 0.9336092844404664,
+    "predicted_all_satisfied": true,
+    "true_all_satisfied": true
+  },
+  {
+    "sample_id": "val_000001:neg",
+    "case_id": "val_000001",
+    "is_negative": true,
+    "changed_kind": "object_count",
+    "focus_constraint": "count_2",
+    "focus_probability": 0.12262000878462805,
+    "predicted_all_satisfied": false,
+    "true_all_satisfied": false
+  },
+  {
+    "sample_id": "val_000002:pos",
+    "case_id": "val_000002",
+    "is_negative": false,
+    "changed_kind": null,
+    "focus_constraint": "shape_obj_1",
+    "focus_probability": 0.9375443983157055,
+    "predicted_all_satisfied": true,
+    "true_all_satisfied": true
+  },
+  {
+    "sample_id": "val_000002:neg",
+    "case_id": "val_000002",
+    "is_negative": true,
+    "changed_kind": "size",
+    "focus_constraint": "size_obj_1",
+    "focus_probability": 1.5153132450665597e-05,
+    "predicted_all_satisfied": false,
+    "true_all_satisfied": false
+  },
+  {
+    "sample_id": "val_000003:pos",
+    "case_id": "val_000003",
+    "is_negative": false,
+    "changed_kind": null,
+    "focus_constraint": "connection_obj_0_obj_1_red_line",
+    "focus_probability": 0.914603855327564,
+    "predicted_all_satisfied": true,
+    "true_all_satisfied": true
+  },
+  {
+    "sample_id": "val_000003:neg",
+    "case_id": "val_000003",
+    "is_negative": true,
+    "changed_kind": "size",
+    "focus_constraint": "size_obj_0",
+    "focus_probability": 0.9747733153279141,
+    "predicted_all_satisfied": true,
+    "true_all_satisfied": false
+  },
+  {
+    "sample_id": "val_000004:pos",
+    "case_id": "val_000004",
+    "is_negative": false,
+    "changed_kind": null,
+    "focus_constraint": "shape_obj_1",
+    "focus_probability": 0.9302399550746744,
+    "predicted_all_satisfied": true,
+    "true_all_satisfied": true
+  },
+  {
+    "sample_id": "val_000004:neg",
+    "case_id": "val_000004",
+    "is_negative": true,
+    "changed_kind": "shape",
+    "focus_constraint": "shape_obj_0",
+    "focus_probability": 0.9399108048931905,
+    "predicted_all_satisfied": true,
+    "true_all_satisfied": false
+  },
+  {
+    "sample_id": "val_000005:pos",
+    "case_id": "val_000005",
+    "is_negative": false,
+    "changed_kind": null,
+    "focus_constraint": "color_obj_0",
+    "focus_probability": 0.9313346495622221,
+    "predicted_all_satisfied": true,
+    "true_all_satisfied": true
+  },
+  {
+    "sample_id": "val_000005:neg",
+    "case_id": "val_000005",
+    "is_negative": true,
+    "changed_kind": "object_count",
+    "focus_constraint": "count_2",
+    "focus_probability": 0.4145726105837763,
+    "predicted_all_satisfied": false,
+    "true_all_satisfied": false
+  }
+]

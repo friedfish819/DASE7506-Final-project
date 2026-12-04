@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "invalid_case",
+  "tokens": [
+    "<BOS>",
+    "ADD",
+    "banana",
+    "red",
+    "2",
+    "4",
+    "1",
+    "<EOS>"
+  ],
+  "ast": null,
+  "valid": false,
+  "errors": [
+    "unknown shape token 'banana'"
+  ],
+  "metadata": {
+    "purpose": "negative_contract_fixture"
+  }
+}

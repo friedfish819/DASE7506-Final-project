@@ -1,0 +1,86 @@
+{
+  "format_version": "1",
+  "schema_version": "1.0.0",
+  "owner": "Member C",
+  "selected_checkpoint": {
+    "path": "checkpoints/reviser/best.pt",
+    "sha256": "792c09194a288a1328824123c52ce77d77f676bdccaaf098a780cb13d05bad24",
+    "bytes": 117411,
+    "best_validation_loss": 0.2673485493287444,
+    "best_validation_top1_gain_accuracy": 0.9906,
+    "epoch": 27
+  },
+  "model": {
+    "type": "candidate_gain_mlp",
+    "parameters": 28417,
+    "context_features": 38,
+    "action_features": 51,
+    "hidden_dim": 128,
+    "initialization": "random",
+    "pretrained_weights": false
+  },
+  "training_data": {
+    "groups": 1235,
+    "candidate_rows": 27196,
+    "source_counts": {
+      "generator": 435,
+      "perturbed": 800
+    },
+    "groups_with_positive_gain": 1227,
+    "train_groups": 1050,
+    "validation_groups": 185,
+    "train_candidate_rows": 23166,
+    "validation_candidate_rows": 4030,
+    "manifest": "data/reviser/manifest.json",
+    "manifest_sha256": "277c0b246ff54879734ffa6fb58954887a78075ed219f3ad447c17bce6ab8bb3",
+    "examples_sha256": "957b3f40a6f56f27b7d6106120ae342b05d9f58676173132ad50af248ec77222"
+  },
+  "controller": {
+    "max_edits": 3,
+    "max_candidate_attempts": 2,
+    "max_candidates": 24,
+    "stop_confidence": 0.99,
+    "context_threshold_for_reviser": 0.5,
+    "min_predicted_gain": 0.3,
+    "require_verifier_improvement": true
+  },
+  "evaluation": {
+    "validation_full": {
+      "initial_all_satisfied_rate": 0.58,
+      "final_all_satisfied_rate": 0.7972,
+      "absolute_success_gain": 0.2172,
+      "average_edits": 0.2508,
+      "average_verification_calls": 2.4664,
+      "incorrect_to_correct": 562,
+      "correct_to_incorrect": 19,
+      "artifact": "artifacts/agent/validation_full.json"
+    },
+    "id_test_500": {
+      "initial_all_satisfied_rate": 0.568,
+      "final_all_satisfied_rate": 0.788,
+      "absolute_success_gain": 0.22,
+      "average_edits": 0.252,
+      "average_verification_calls": 2.478,
+      "incorrect_to_correct": 114,
+      "correct_to_incorrect": 4,
+      "artifact": "artifacts/agent/id_test_500.json"
+    },
+    "compositional_full": {
+      "initial_all_satisfied_rate": 0.442,
+      "final_all_satisfied_rate": 0.719,
+      "absolute_success_gain": 0.277,
+      "average_edits": 0.394,
+      "average_verification_calls": 2.741,
+      "incorrect_to_correct": 278,
+      "correct_to_incorrect": 1,
+      "artifact": "artifacts/agent/compositional_full.json"
+    }
+  },
+  "reproduce": {
+    "build_data": "python scripts/build_reviser_data.py --device cpu",
+    "train": "python scripts/train_reviser.py --device cpu",
+    "evaluate": "python scripts/evaluate_agent.py --split validation --limit 500",
+    "gallery": "python scripts/visualize_agent.py --limit 12",
+    "check": "python scripts/check_member_c.py --limit 100"
+  }
+}

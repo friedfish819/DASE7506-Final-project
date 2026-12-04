@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "action_id": "edit_0001",
+  "op": "MOVE",
+  "payload": {
+    "object_id": "obj_2",
+    "x": 1,
+    "y": 2
+  },
+  "reason_constraint_ids": [
+    "green_triangle_left_of_red"
+  ]
+}

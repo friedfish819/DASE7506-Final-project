@@ -1,0 +1,89 @@
+{
+  "status": "complete",
+  "device": "cpu",
+  "parameter_count": 377857,
+  "vocabulary_size": 61,
+  "train_records": 24000,
+  "validation_records": 2500,
+  "train_samples": 48000,
+  "validation_samples": 5000,
+  "epochs": 2,
+  "best_validation_loss": 0.28854448609291367,
+  "elapsed_seconds": 773.5990661999676,
+  "model_config": {
+    "vocab_size": 61,
+    "pad_token_id": 16,
+    "constraint_feature_dim": 48,
+    "max_text_len": 160,
+    "image_size": 72,
+    "d_model": 96,
+    "n_heads": 4,
+    "text_layers": 2,
+    "d_ff": 192,
+    "conv_channels": [
+      48,
+      80,
+      112
+    ],
+    "dropout": 0.1
+  },
+  "training_config": {
+    "seed": 7506,
+    "epochs": 2,
+    "batch_size": 32,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "warmup_steps": 100,
+    "gradient_clip": 1.0,
+    "localization_weight": 0.05,
+    "negative_loss_weight": 4.0,
+    "kind_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.5,
+      1.5,
+      2.0
+    ],
+    "max_train_records": 24000,
+    "max_validation_records": 2500,
+    "num_workers": 0,
+    "num_threads": 8,
+    "log_every": 100
+  },
+  "resumed_from": "checkpoints/verifier/best.pt",
+  "calibration": {
+    "temperature": 0.65,
+    "threshold": 0.745,
+    "sample_balanced_accuracy": 0.7827999999999999,
+    "validation_bce_uncalibrated": 0.12035004105643078,
+    "validation_bce_calibrated": 0.09957121400116696
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "global_step": 1500,
+      "train_loss": 0.30149588171641034,
+      "train_classification_loss": 0.22234205484886965,
+      "train_localization_loss": 1.5830764924685161,
+      "validation_loss": 0.29916099805361146,
+      "validation_classification_loss": 0.21976038884774896,
+      "validation_localization_loss": 1.5880121455830374,
+      "elapsed_seconds": 393.41831249999814
+    },
+    {
+      "epoch": 2,
+      "global_step": 3000,
+      "train_loss": 0.28831264218688013,
+      "train_classification_loss": 0.20930557128290336,
+      "train_localization_loss": 1.5801413858731588,
+      "validation_loss": 0.28854448609291367,
+      "validation_classification_loss": 0.20920126932631633,
+      "validation_localization_loss": 1.5868642762967735,
+      "elapsed_seconds": 756.7662088999059
+    }
+  ],
+  "checkpoint_best": "checkpoints/verifier/best.pt",
+  "checkpoint_last": "checkpoints/verifier/last.pt"
+}

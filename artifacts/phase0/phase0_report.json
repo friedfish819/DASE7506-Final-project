@@ -1,0 +1,60 @@
+{
+  "status": "pass",
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-04T11:04:15.799236+00:00",
+  "fixtures": {
+    "program": "pass",
+    "generator": "pass",
+    "invalid_generator": "pass",
+    "verifier": "pass",
+    "edit_action": "pass",
+    "reviser": "pass",
+    "agent_state": "pass"
+  },
+  "round_trip": {
+    "token_count": 31,
+    "object_count": 4,
+    "connection_count": 1
+  },
+  "verifier": {
+    "global_score": 0.78,
+    "constraint_count": 5,
+    "calibrated": true
+  },
+  "agent": {
+    "case_id": "sample_case",
+    "selected_action": "edit_0001",
+    "edited_object_count": 4
+  },
+  "contract_sha256": {
+    "spec/decisions.md": "f24c0e509d370d9664bbbc6361c599bebdc0624477936e0e6979fe4048681d1b",
+    "spec/dsl.md": "0712048eec0fa8d6f774ea282dc64914ba0f864dd766bc87f9310be77129c7ff",
+    "spec/interfaces.md": "e39187081f2405e9d06aa98a79ee2bc0add80a3f2e0493ea2031a91a26bb97ec",
+    "spec/data_protocol.md": "4e66681ef33369b5397ac8c768f86ee217dadf331e2bd8a6c274c6c8e2f441b5",
+    "configs/data_splits.json": "6c470ec9c81b0bf9be34797f7ae7b9821ee625d18f03e8eb05fbfbcbeeb254ae",
+    "fixtures/sample_program.json": "0449b8f5079389ba2b14ce8dd57e6320cd94a6b643738539429f77226015e0a3",
+    "fixtures/sample_generator_output.json": "04a606da7d5e451d78b919c594330daa3ce76b3a93d05abaed8bd424ca7b2e04",
+    "fixtures/invalid_generator_output.json": "60c652fc7f15f853a3617517a411f860a6bc86334723d6cd628ae41170e3fd75",
+    "fixtures/sample_verifier_output.json": "5c667447905bbb8e8e5607cb0efae50bf06760d2d503286f30b62326fba7f195",
+    "fixtures/sample_edit_action.json": "12be9dda58ab3a2b580df78c940e6f17aa2e05b29b45d6d38c3fec02c6011bc2",
+    "fixtures/sample_reviser_output.json": "1fe4ad42ed927f455045e4b835cbf1520f91727dcd22c60d6aa2ba275f082462",
+    "fixtures/sample_agent_state.json": "a1ec7f2e3bba8fbaa5de49379c7ccbfb48bd7185673e1c5dc6351f774fab1b55",
+    "canvasagent/schema.py": "8952582d7c46b928153a7bbeaa05ab0a77319bd1d43cc94426293e7b29763c54",
+    "canvasagent/validation.py": "dcf3f0a394226f085a10942a9d1ae34ec58da723ecd3d8ef5717934a07bf0166",
+    "canvasagent/dsl/constants.py": "b1c36effe0b8955d5d0d89633debc6c2e7d449dc3df74f0888f9138a34e4fcb7",
+    "canvasagent/dsl/tokenizer.py": "2c7f5a0a629cd7489c15b4278a87eb1afcc480620f6d8b0864481c54fc1becd7",
+    "canvasagent/dsl/parser.py": "f65aa75cc4ec16031711f11e001f9593d10e8a976aa7c3afb3f855238ade515a",
+    "canvasagent/edit.py": "c279e8eddda7268da2dccc336032d183fa0ce9085237b682b13191bbc765e2c9",
+    "canvasagent/render/svg.py": "2008017b45e58a9544133e85620484463020d28f12059a3c93151f8db617e906"
+  },
+  "artifacts": {
+    "sample_svg": {
+      "path": "artifacts/phase0/sample.svg",
+      "sha256": "11b2c9d79c3d3784d1a2dbd2d2a0146b779f2eb26ddcbc243348c7da8d8cbcf3"
+    },
+    "sample_edited_svg": {
+      "path": "artifacts/phase0/sample_edited.svg",
+      "sha256": "0b35b0ebae0fcd73428fa480f69edc334b745ff42b2dfe1a10ac688192400f43"
+    }
+  }
+}

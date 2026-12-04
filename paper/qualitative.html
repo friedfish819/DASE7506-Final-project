@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px 18px 12px; background: #fff; color: #17324d;
+      font-family: "Times New Roman", serif; }
+    .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    figure { margin: 0; }
+    .frame { height: 300px; border: 1px solid #cbd8de; background: #fff;
+      display: flex; align-items: center; justify-content: center; }
+    img { width: 100%; height: 100%; object-fit: contain; }
+  </style>
+</head>
+<body>
+  <div class="row">
+    <figure>
+      <div class="frame">
+        <img src="../artifacts/agent/gallery/images/val_000019_step_00.svg" alt="Initial generation">
+      </div>
+    </figure>
+    <figure>
+      <div class="frame">
+        <img src="../artifacts/agent/gallery/images/val_000019_step_03.svg" alt="Final revision">
+      </div>
+    </figure>
+    <figure>
+      <div class="frame">
+        <img src="../artifacts/agent/gallery/images/val_000019_target.svg" alt="Target">
+      </div>
+    </figure>
+  </div>
+</body>
+</html>

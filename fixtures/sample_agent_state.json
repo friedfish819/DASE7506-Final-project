@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "sample_case",
+  "instruction": "Draw a red circle left of a blue square, a green triangle left of the red circle, and a yellow star below the square.",
+  "step": 1,
+  "budget": 3,
+  "program": {
+    "schema_version": "1.0.0",
+    "canvas": {
+      "width": 9,
+      "height": 9,
+      "background": "white"
+    },
+    "objects": [
+      {
+        "id": "obj_0",
+        "shape": "circle",
+        "color": "red",
+        "x": 2,
+        "y": 4,
+        "size": 1
+      },
+      {
+        "id": "obj_1",
+        "shape": "square",
+        "color": "blue",
+        "x": 7,
+        "y": 4,
+        "size": 1
+      },
+      {
+        "id": "obj_2",
+        "shape": "triangle",
+        "color": "green",
+        "x": 3,
+        "y": 2,
+        "size": 2
+      },
+      {
+        "id": "obj_3",
+        "shape": "star",
+        "color": "yellow",
+        "x": 6,
+        "y": 6,
+        "size": 1
+      }
+    ],
+    "connections": [
+      {
+        "id": "rel_0",
+        "source_id": "obj_0",
+        "target_id": "obj_1",
+        "color": "yellow",
+        "style": "arrow"
+      }
+    ]
+  },
+  "verification": {
+    "schema_version": "1.0.0",
+    "case_id": "sample_case",
+    "global_score": 0.78,
+    "constraints": [
+      {
+        "constraint_id": "green_triangle_left_of_red",
+        "kind": "spatial_relation",
+        "satisfied": false,
+        "confidence": 0.81,
+        "object_ids": [
+          "obj_0",
+          "obj_2"
+        ],
+        "relation_ids": [],
+        "evidence": null
+      }
+    ],
+    "heatmap_ref": null,
+    "calibrated": true
+  },
+  "history": [
+    {
+      "step": 0,
+      "event": "generate",
+      "valid": true
+    },
+    {
+      "step": 0,
+      "event": "verify",
+      "global_score": 0.78
+    }
+  ],
+  "status": "stopped",
+  "stop_reason": "stopped_before_edit_fixture"
+}

@@ -1,0 +1,118 @@
+{
+  "dataset_version": "0.1.1",
+  "schema_version": "1.0.0",
+  "generator_seed": 7506,
+  "seed_policy": {
+    "train": 7506001,
+    "validation": 7506002,
+    "id_test": 7506003,
+    "compositional": 7506004
+  },
+  "output_format": "jsonl",
+  "splits": {
+    "train": {
+      "count": 24000,
+      "inputs": "data/generated/train.jsonl",
+      "targets": "data/generated/train.jsonl"
+    },
+    "validation": {
+      "count": 2500,
+      "inputs": "data/generated/validation.jsonl",
+      "targets": "data/generated/validation.jsonl"
+    },
+    "id_test": {
+      "count": 2500,
+      "inputs": "data/generated/id_test.inputs.jsonl",
+      "targets": "data/generated/id_test.targets.jsonl"
+    },
+    "compositional": {
+      "count": 1000,
+      "inputs": "data/generated/compositional.inputs.jsonl",
+      "targets": "data/generated/compositional.targets.jsonl"
+    }
+  },
+  "scene_distribution": {
+    "object_count": {
+      "1": 0.3,
+      "2": 0.4,
+      "3": 0.2,
+      "4": 0.1
+    },
+    "shapes": [
+      "circle",
+      "square",
+      "triangle",
+      "star"
+    ],
+    "colors": [
+      "red",
+      "blue",
+      "green",
+      "yellow"
+    ],
+    "spatial_relations": [
+      "left_of",
+      "right_of",
+      "above",
+      "below",
+      "near"
+    ],
+    "connection_styles": [
+      "arrow",
+      "line"
+    ],
+    "object_size": [
+      1,
+      2
+    ]
+  },
+  "compositional_holdout": {
+    "unseen_shape_color_pairs": [
+      [
+        "circle",
+        "green"
+      ],
+      [
+        "square",
+        "yellow"
+      ],
+      [
+        "triangle",
+        "blue"
+      ],
+      [
+        "star",
+        "red"
+      ]
+    ],
+    "minimum_object_count": 3,
+    "require_unseen_shape_color_pair": true
+  },
+  "record_contract": {
+    "input_fields": [
+      "case_id",
+      "instruction",
+      "constraints"
+    ],
+    "target_fields": [
+      "case_id",
+      "program",
+      "ood_tags"
+    ],
+    "forbidden_inference_fields": [
+      "program",
+      "target_program",
+      "target_svg",
+      "target_image",
+      "oracle_score",
+      "gold_constraints"
+    ]
+  },
+  "leakage_guards": [
+    "No normalized instruction may appear in more than one split.",
+    "No normalized AST may appear in more than one split.",
+    "Compositional-held-out shape-color pairs must not appear in train, validation, or ID-test targets.",
+    "Test target files are read only by the evaluator and never exposed to the agent.",
+    "checkpoint selection uses validation only; ID test and compositional results are frozen once reported."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "data": {
+    "train_path": "data/generated/train.jsonl",
+    "generator_checkpoint": "checkpoints/generator/best.pt",
+    "verifier_checkpoint": "checkpoints/verifier/best.pt",
+    "verifier_calibration": "checkpoints/verifier/calibration.json",
+    "example_path": "data/reviser/train_examples.npz",
+    "manifest_path": "data/reviser/manifest.json",
+    "generator_state_records": 1500,
+    "perturbed_state_records": 800,
+    "max_candidates": 24
+  },
+  "training": {
+    "seed": 7506,
+    "epochs": 30,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.001,
+    "validation_fraction": 0.15,
+    "dropout": 0.1,
+    "hidden_dim": 128,
+    "rank_loss_weight": 0.5,
+    "stop_threshold": 0.01
+  }
+}

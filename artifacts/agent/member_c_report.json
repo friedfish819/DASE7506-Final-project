@@ -1,0 +1,42 @@
+{
+  "status": "pass",
+  "reviser_checkpoint": "checkpoints/reviser/best.pt",
+  "reviser_checkpoint_sha256": "792c09194a288a1328824123c52ce77d77f676bdccaaf098a780cb13d05bad24",
+  "agent_config": {
+    "max_edits": 3,
+    "max_candidate_attempts": 2,
+    "max_candidates": 24,
+    "stop_confidence": 0.99,
+    "min_predicted_gain": 0.3,
+    "require_verifier_improvement": true
+  },
+  "smoke_evaluation": {
+    "split": "validation",
+    "records": 100,
+    "initial_constraint_accuracy": 0.9679098883572567,
+    "final_constraint_accuracy": 0.9854549441786284,
+    "initial_all_satisfied_rate": 0.61,
+    "final_all_satisfied_rate": 0.82,
+    "absolute_success_gain": 0.20999999999999996,
+    "average_edits": 0.25,
+    "average_verification_calls": 2.44,
+    "transitions": {
+      "correct_to_correct": 60.0,
+      "incorrect_to_correct": 22.0,
+      "incorrect_to_incorrect": 17,
+      "correct_to_incorrect": 1.0
+    },
+    "accepted_action_histogram": {
+      "SET_CONNECTION": 25
+    },
+    "stop_reason_histogram": {
+      "max_edits_reached": 1,
+      "no_improving_candidate": 99
+    },
+    "elapsed_seconds": 11.92361209995579
+  },
+  "replay_gallery": "artifacts/agent/gallery/index.html",
+  "unified_demo": "index.html",
+  "interactive_demo_check": "artifacts/demo/interactive_check.json",
+  "evaluation_path": "artifacts/agent/member_c_smoke.json"
+}

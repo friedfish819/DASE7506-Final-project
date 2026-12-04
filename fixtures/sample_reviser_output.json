@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "selected_action_id": "edit_0001",
+  "should_stop": false,
+  "candidates": [
+    {
+      "action": {
+        "schema_version": "1.0.0",
+        "action_id": "edit_0001",
+        "op": "MOVE",
+        "payload": {
+          "object_id": "obj_2",
+          "x": 1,
+          "y": 2
+        },
+        "reason_constraint_ids": [
+          "green_triangle_left_of_red"
+        ]
+      },
+      "score": 0.82
+    },
+    {
+      "action": {
+        "schema_version": "1.0.0",
+        "action_id": "edit_0002",
+        "op": "RECOLOR",
+        "payload": {
+          "object_id": "obj_3",
+          "color": "green"
+        },
+        "reason_constraint_ids": []
+      },
+      "score": 0.21
+    }
+  ],
+  "stop_reason": null
+}

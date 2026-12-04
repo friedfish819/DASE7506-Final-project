@@ -1,0 +1,101 @@
+{
+  "format_version": "1",
+  "schema_version": "1.0.0",
+  "owner": "Member B",
+  "selected_checkpoint": {
+    "path": "checkpoints/verifier/best.pt",
+    "sha256": "7dee1fa6b1f7ba19d8bc15fe590e592d96acc1493ec8f5950a19e720595e379f",
+    "bytes": 1533283,
+    "validation_loss": 0.28854448609291367
+  },
+  "model": {
+    "type": "text_image_constraint_verifier",
+    "parameters": 377857,
+    "vocabulary_size": 61,
+    "image_size": 72,
+    "text_layers": 2,
+    "constraint_feature_dim": 48,
+    "conv_channels": [48, 80, 112],
+    "initialization": "random",
+    "pretrained_weights": false
+  },
+  "training_lineage": [
+    {
+      "stage": "stage1",
+      "train_records": 8000,
+      "epochs": 4,
+      "learning_rate": 0.0008,
+      "validation_loss": 0.30910500000000003,
+      "checkpoint": "checkpoints/verifier/best_position_local_v2.pt"
+    },
+    {
+      "stage": "stage2_full_data",
+      "initialized_from": "stage1",
+      "train_records": 24000,
+      "epochs": 2,
+      "learning_rate": 0.0002,
+      "validation_loss": 0.28854448609291367
+    }
+  ],
+  "calibration": {
+    "path": "checkpoints/verifier/calibration.json",
+    "sha256": "afab548e3cc25986f839636c2f3f6df51a0e5a742cf3903d2b14bc47d8fa342f",
+    "temperature": 0.65,
+    "threshold": 0.745,
+    "validation_bce_uncalibrated": 0.12035004105643078,
+    "validation_bce_calibrated": 0.09957121400116696,
+    "sample_balanced_accuracy": 0.7828
+  },
+  "data": {
+    "manifest": "data/generated/manifest.json",
+    "manifest_sha256": "831ee9bc87d5ace859fab27d174f7f19fb14a9037b985f518d752280363b5396",
+    "dataset_version": "0.1.1"
+  },
+  "evaluation": {
+    "validation_full": {
+      "records": 2500,
+      "samples": 5000,
+      "constraint_accuracy": 0.9749885338633236,
+      "constraint_auc": 0.8885990333042487,
+      "constraint_f1": 0.9869915079036925,
+      "constraint_ece": 0.009387651950217119,
+      "sample_all_satisfied_accuracy": 0.7828,
+      "positive_satisfied_retention": 0.9904,
+      "negative_error_detection": 0.5752,
+      "sample_global_score_auc": 0.78356896,
+      "artifact": "artifacts/verifier/validation_full.json"
+    },
+    "id_test_full": {
+      "records": 2500,
+      "samples": 5000,
+      "constraint_accuracy": 0.9749522104560487,
+      "constraint_auc": 0.8927730979035401,
+      "constraint_f1": 0.9869738451220954,
+      "constraint_ece": 0.009859074480802418,
+      "sample_all_satisfied_accuracy": 0.7848,
+      "positive_satisfied_retention": 0.9892,
+      "negative_error_detection": 0.5804,
+      "sample_global_score_auc": 0.78700272,
+      "artifact": "artifacts/verifier/id_test_full.json"
+    },
+    "compositional_full": {
+      "records": 1000,
+      "samples": 2000,
+      "constraint_accuracy": 0.8644822746964428,
+      "constraint_auc": 0.7075063411270308,
+      "constraint_ece": 0.10195362340596578,
+      "sample_all_satisfied_accuracy": 0.443,
+      "positive_satisfied_retention": 0.134,
+      "negative_error_detection": 0.752,
+      "sample_global_score_auc": 0.4457805,
+      "artifact": "artifacts/verifier/compositional_full.json"
+    }
+  },
+  "reproduce": {
+    "stage1": "python scripts/train_verifier.py --config configs/verifier_stage1.json --device cpu",
+    "stage2": "python scripts/train_verifier.py --config configs/verifier_finetune.json --resume checkpoints/repro/verifier_stage1/best.pt --device cpu",
+    "calibrate": "python scripts/calibrate_verifier.py --checkpoint checkpoints/repro/verifier_stage2/best.pt --output checkpoints/repro/verifier_stage2/calibration.json",
+    "evaluate": "python scripts/evaluate_verifier.py --split validation"
+  },
+  "scope_limit": "In-distribution performance is strong. Compositional shape-color pairs are held out, and the verifier currently fails to generalize to many of them."
+}

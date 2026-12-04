@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "sample_case",
+  "tokens": [
+    "<BOS>",
+    "ADD",
+    "circle",
+    "red",
+    "2",
+    "4",
+    "1",
+    "ADD",
+    "square",
+    "blue",
+    "7",
+    "4",
+    "1",
+    "ADD",
+    "triangle",
+    "green",
+    "3",
+    "2",
+    "2",
+    "ADD",
+    "star",
+    "yellow",
+    "6",
+    "6",
+    "1",
+    "CONNECT",
+    "0",
+    "1",
+    "yellow",
+    "arrow",
+    "<EOS>"
+  ],
+  "ast": {
+    "schema_version": "1.0.0",
+    "canvas": {
+      "width": 9,
+      "height": 9,
+      "background": "white"
+    },
+    "objects": [
+      {
+        "id": "obj_0",
+        "shape": "circle",
+        "color": "red",
+        "x": 2,
+        "y": 4,
+        "size": 1
+      },
+      {
+        "id": "obj_1",
+        "shape": "square",
+        "color": "blue",
+        "x": 7,
+        "y": 4,
+        "size": 1
+      },
+      {
+        "id": "obj_2",
+        "shape": "triangle",
+        "color": "green",
+        "x": 3,
+        "y": 2,
+        "size": 2
+      },
+      {
+        "id": "obj_3",
+        "shape": "star",
+        "color": "yellow",
+        "x": 6,
+        "y": 6,
+        "size": 1
+      }
+    ],
+    "connections": [
+      {
+        "id": "rel_0",
+        "source_id": "obj_0",
+        "target_id": "obj_1",
+        "color": "yellow",
+        "style": "arrow"
+      }
+    ]
+  },
+  "valid": true,
+  "errors": [],
+  "metadata": {
+    "decode": "contract_fixture",
+    "checkpoint": null
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "port": 1617,
+  "page_loaded": true,
+  "static_homepage_loaded": true,
+  "static_homepage_is_backend_independent": true,
+  "constraint_count": 15,
+  "run": {
+    "case_id": "interactive_e31c326c35",
+    "initial_all_satisfied": false,
+    "final_all_satisfied": true,
+    "accepted_edits": 1,
+    "verification_calls": 3,
+    "elapsed_seconds": 0.21469419996719807,
+    "steps": 3
+  },
+  "invalid_prompt_status": 400,
+  "invalid_prompt_error": "no object description found; include lines such as 'Object 1 is a red circle at x 2, y 4, size 1.'",
+  "invalid_json_status": 400,
+  "invalid_json_error": "JSON body must be an object"
+}
