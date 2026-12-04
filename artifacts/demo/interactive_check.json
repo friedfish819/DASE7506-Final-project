@@ -1,17 +1,17 @@
 {
   "status": "pass",
-  "port": 1617,
+  "port": 35159,
   "page_loaded": true,
   "static_homepage_loaded": true,
   "static_homepage_is_backend_independent": true,
   "constraint_count": 15,
   "run": {
-    "case_id": "interactive_e31c326c35",
+    "case_id": "interactive_63763d9c88",
     "initial_all_satisfied": false,
     "final_all_satisfied": true,
     "accepted_edits": 1,
     "verification_calls": 3,
-    "elapsed_seconds": 0.21469419996719807,
+    "elapsed_seconds": 0.22490320005454123,
     "steps": 3
   },
   "invalid_prompt_status": 400,
