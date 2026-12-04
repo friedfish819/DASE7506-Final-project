@@ -35,12 +35,9 @@
     ]
   },
   "fonts": [
-    "AAAAAA+MicrosoftYaHei-0",
-    "AAAAAA+MicrosoftYaHei-Bold-0",
     "AAAAAA+TimesNewRomanPS-BoldMT",
     "AAAAAA+TimesNewRomanPS-ItalicMT",
     "AAAAAA+TimesNewRomanPSMT",
-    "AAAAAB+MicrosoftYaHei-0",
     "Courier",
     "Helvetica"
   ]

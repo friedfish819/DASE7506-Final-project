@@ -20,8 +20,7 @@ PDF = ROOT / "DASE7506_StudentID_FullName.pdf"
 def main() -> None:
     source = SOURCE.read_text(encoding="utf-8")
     metadata = json.loads(METADATA.read_text(encoding="utf-8"))
-    body, rest = source.split("## References", 1)
-    references, appendix = rest.split("## Appendix", 1)
+    body, references = source.split("## References", 1)
 
     first_seen: list[int] = []
     for match in re.finditer(r"\[(\d+)\](?:–\[(\d+)\])?", body):
@@ -84,9 +83,6 @@ def main() -> None:
     github_url = str(metadata["github_url"])
     if not github_url.startswith("[") and github_url not in all_text:
         raise RuntimeError("public GitHub URL from metadata is missing in the PDF")
-    if appendix.strip() == "":
-        raise RuntimeError("appendix is empty")
-
     report = {
         "status": "pass",
         "pdf": PDF.name,

@@ -8,8 +8,8 @@ backend and is available at `/index.html`.
 
 ## Final report
 
-- `DASE7506_StudentID_FullName.pdf`: IEEE A4 conference paper, 8 pages
-  including references and the Chinese abstract appendix.
+- `DASE7506_StudentID_FullName.pdf`: IEEE A4 conference paper, at most 8 pages
+  including references.
 - `paper/manuscript_draft.md`: editable manuscript source.
 - `paper/build_paper.py`: deterministic PDF builder.
 - `paper/paper_check.json`: page-count, section, citation, and font checks.

@@ -294,9 +294,3 @@ The authors used an AI coding and writing assistant to structure code, draft doc
 [19] H. Lightman et al., “Let’s verify step by step,” in Proc. Int. Conf. Learning Representations (ICLR), 2024. [Online]. Available: https://arxiv.org/abs/2305.20050
 
 [20] O. Press, M. Zhang, S. Min, L. Schmidt, N. A. Smith, and M. Lewis, “Measuring and narrowing the compositionality gap in language models,” in Findings of EMNLP, 2023. [Online]. Available: https://arxiv.org/abs/2210.03350
-
-## Appendix: Chinese Abstract
-
-本文研究受限但可审计的“文本到矢量绘图”问题。CanvasAgent 将场景描述解析为显式约束和规范 AST，以从零训练的小型解码器生成绘图程序，并用确定性渲染器同时产生 SVG 和低分辨率图像。视觉验证器逐约束判断满足性，学习式候选评分器对结构化编辑排序，控制器仅在接受候选提高验证分数时修改程序。实验包含三万个唯一场景，并设置未见形状—颜色组合的组合泛化测试。生成器合法解析率为 100%，完整场景一次成功率为 58.0%；闭环将验证集成功率提升至 79.72%，并将 1000 个组合场景的成功率从 44.2% 提升到 71.9%。结果同时揭示边界：修复主要集中于连接属性，验证器对未见形状—颜色组合的正样本保持率仅 13.4%，且闭环会使少量原本正确的场景退化。本文的主要价值是提供一个可复现、可检查的测试平台，清晰呈现程序生成、视觉验证与闭环修复的收益和限制。
-
-**关键词**—矢量图形，程序生成，视觉验证，闭环智能体，组合泛化，可复现实验。
