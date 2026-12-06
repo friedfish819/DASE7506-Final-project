@@ -166,6 +166,35 @@ python scripts/build_demo.py
 python scripts/check_member_c.py --limit 100
 ```
 
+## Full paper-result reproduction
+
+These commands use the checked-in checkpoints and reproduce the paper's main
+metrics without retraining. On the recorded CPU they take several minutes.
+
+```bash
+# Generator: 2,500 validation; 500 ID-test sample; 1,000 compositional.
+python scripts/evaluate_generator.py --split validation
+python scripts/evaluate_generator.py --split id_test --limit 500
+python scripts/evaluate_generator.py --split compositional
+
+# Verifier: full 2,500 validation, 2,500 ID test, and 1,000 compositional.
+python scripts/evaluate_verifier.py --split validation
+python scripts/evaluate_verifier.py --split id_test
+python scripts/evaluate_verifier.py --split compositional
+
+# Agent: 2,500 validation; 500 ID-test sample; 1,000 compositional.
+python scripts/evaluate_agent.py --split validation
+python scripts/evaluate_agent.py --split id_test --limit 500
+python scripts/evaluate_agent.py --split compositional
+
+# Validate the final PDF and citations.
+python paper/check_paper.py
+```
+
+Expected headline values are 58.00% generator all-constraint success,
+97.50% verifier constraint accuracy with 0.8886 validation AUC, and 79.72%
+closed-loop validation success.
+
 ## Interactive local demo
 
 ```bash
