@@ -33,7 +33,7 @@ python scripts/phase0_check.py
 Expected result:
 
 ```text
-70 tests passed
+71 tests passed
 artifacts/phase0/phase0_report.json has status = pass
 ```
 

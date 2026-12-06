@@ -415,7 +415,7 @@ def main() -> None:
             params; verifier {verifier_parameters:,}
             params; reviser {reviser_parameters:,}
             params.</p>
-          <p><b>Tests:</b> 70 / 70 pass.</p>
+          <p><b>Tests:</b> 71 / 71 pass.</p>
           <p><b>Checkpoint hashes:</b></p>
           <p><code>{html.escape(generator_hash)}</code></p>
           <p><code>{html.escape(verifier_hash)}</code></p>

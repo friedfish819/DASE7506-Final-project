@@ -61,6 +61,10 @@ Supported:
 - left/right/above/below/near;
 - arrow/line connections.
 
+The current interactive checkpoint was trained with zero to two connections.
+The server rejects longer requests before inference and returns a structured
+`400` explanation.
+
 `size` is a relative small/medium/large scale within the object's grid
 location. In the SVG preview, diameters are about one third, two thirds, and
 one full grid cell for sizes 1, 2, and 3. It is not the number of grid cells

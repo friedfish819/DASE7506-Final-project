@@ -168,6 +168,42 @@ class GrammarStateTests(unittest.TestCase):
         self.assertNotIn("CONNECT", state.valid_tokens())
         self.assertEqual(state.valid_tokens(), {"<EOS>"})
 
+    def test_connection_sources_require_available_targets(self) -> None:
+        state = GrammarState.from_tokens(
+            (
+                "ADD",
+                "circle",
+                "red",
+                "0",
+                "0",
+                "1",
+                "ADD",
+                "square",
+                "blue",
+                "1",
+                "1",
+                "1",
+                "ADD",
+                "triangle",
+                "green",
+                "2",
+                "2",
+                "1",
+                "CONNECT",
+                "0",
+                "1",
+                "red",
+                "arrow",
+                "CONNECT",
+                "0",
+                "2",
+                "blue",
+                "line",
+            )
+        )
+        state.advance("CONNECT")
+        self.assertEqual(state.valid_tokens(), {"1", "2"})
+
     def test_required_size_locks_decoder_field(self) -> None:
         state = GrammarState.from_tokens(("ADD", "circle", "red", "2", "4"))
         self.assertEqual(state.valid_tokens(), {"1", "2", "3"})

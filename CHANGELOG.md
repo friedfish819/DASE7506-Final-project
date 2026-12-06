@@ -63,7 +63,7 @@
 - reviser and agent-state contracts;
 - accepted and negative fixtures;
 - data split manifest, seeds, compositional holdout, and leakage guards;
-- 70 contract, data, generator, verifier, reviser, prompt-parser, and decoding
+- 71 contract, data, generator, verifier, reviser, prompt-parser, and decoding
   tests plus the
   acceptance scripts.
 

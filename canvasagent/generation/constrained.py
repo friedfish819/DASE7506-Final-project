@@ -95,7 +95,16 @@ class GrammarState:
             return allowed
         if self.operation == CONNECT:
             if self.field_index == 1:
-                return {str(index) for index in range(self.object_count)}
+                sources = set()
+                for source in range(self.object_count):
+                    if any(
+                        (min(source, target), max(source, target))
+                        not in self.used_pairs
+                        for target in range(self.object_count)
+                        if target != source
+                    ):
+                        sources.add(str(source))
+                return sources
             if self.field_index == 2:
                 targets = {
                     str(index)

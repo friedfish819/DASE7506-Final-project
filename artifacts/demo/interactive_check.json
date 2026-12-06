@@ -1,21 +1,23 @@
 {
   "status": "pass",
-  "port": 35159,
+  "port": 23162,
   "page_loaded": true,
   "static_homepage_loaded": true,
   "static_homepage_is_backend_independent": true,
   "constraint_count": 15,
   "run": {
-    "case_id": "interactive_63763d9c88",
+    "case_id": "interactive_c56f0a3b75",
     "initial_all_satisfied": false,
     "final_all_satisfied": true,
     "accepted_edits": 1,
     "verification_calls": 3,
-    "elapsed_seconds": 0.22490320005454123,
+    "elapsed_seconds": 0.6543554000090808,
     "steps": 3
   },
   "invalid_prompt_status": 400,
   "invalid_prompt_error": "no object description found; include lines such as 'Object 1 is a red circle at x 2, y 4, size 1.'",
   "invalid_json_status": 400,
-  "invalid_json_error": "JSON body must be an object"
+  "invalid_json_error": "JSON body must be an object",
+  "over_budget_status": 400,
+  "over_budget_error": "the frozen interactive checkpoint supports at most 2 connections"
 }

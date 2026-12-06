@@ -109,6 +109,7 @@ def main() -> None:
         )
         if status != 400 or invalid.get("ok"):
             raise RuntimeError("invalid prompt did not return a structured error")
+        invalid_prompt_status = status
 
         status, invalid_json = request_json(
             base + "/api/run",
@@ -116,6 +117,24 @@ def main() -> None:
         )
         if status != 400 or invalid_json.get("ok"):
             raise RuntimeError("non-object JSON did not return a structured error")
+
+        over_budget_instruction = (
+            "Draw exactly 3 objects on a nine by nine grid. "
+            "Object 1 is a red circle at x 0, y 0, size 1. "
+            "Object 2 is a blue square at x 2, y 2, size 1. "
+            "Object 3 is a green triangle at x 4, y 4, size 1. "
+            "Connect object 1 to object 2 with a red arrow. "
+            "Connect object 2 to object 3 with a blue line. "
+            "Connect object 1 to object 3 with a green line."
+        )
+        status, over_budget = request_json(
+            base + "/api/run",
+            payload={"instruction": over_budget_instruction},
+        )
+        if status != 400 or "at most 2 connections" not in str(
+            over_budget.get("error", "")
+        ):
+            raise RuntimeError("over-budget connection prompt was not rejected clearly")
 
         report = {
             "status": "pass",
@@ -133,10 +152,12 @@ def main() -> None:
                 "elapsed_seconds": result["metrics"]["elapsed_seconds"],
                 "steps": len(result["steps"]),
             },
-            "invalid_prompt_status": status,
+            "invalid_prompt_status": invalid_prompt_status,
             "invalid_prompt_error": invalid.get("error"),
             "invalid_json_status": 400,
             "invalid_json_error": invalid_json.get("error"),
+            "over_budget_status": status,
+            "over_budget_error": over_budget.get("error"),
         }
         output = ROOT / "artifacts" / "demo" / "interactive_check.json"
         output.parent.mkdir(parents=True, exist_ok=True)

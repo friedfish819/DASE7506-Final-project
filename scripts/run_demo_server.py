@@ -66,6 +66,8 @@ EXAMPLES = [
     },
 ]
 
+MAX_INTERACTIVE_CONNECTIONS = 2
+
 
 def verification_payload(verification) -> dict:
     constraints = []
@@ -104,6 +106,30 @@ def audit_payload(program, constraints: tuple[dict, ...]) -> dict:
         "constraint_accuracy": satisfied / len(checks),
         "checks": [check.to_dict() for check in checks],
     }
+
+
+def validate_inference_budget(parsed, agent: CanvasAgent) -> None:
+    connection_count = sum(
+        constraint["kind"] == "connection" for constraint in parsed.constraints
+    )
+    if connection_count > MAX_INTERACTIVE_CONNECTIONS:
+        raise ValueError(
+            "the frozen interactive checkpoint supports at most "
+            f"{MAX_INTERACTIVE_CONNECTIONS} connections"
+        )
+
+    object_count = next(
+        int(constraint["arguments"]["equals"])
+        for constraint in parsed.constraints
+        if constraint["kind"] == "object_count"
+    )
+    prompt_tokens = len(agent.generator_vocabulary.encode_text(parsed.instruction)) + 2
+    required_program_tokens = object_count * 6 + connection_count * 5 + 1
+    if prompt_tokens + required_program_tokens > agent.generator.config.max_seq_len:
+        raise ValueError(
+            "prompt and required program exceed the generator context window "
+            f"({agent.generator.config.max_seq_len} tokens)"
+        )
 
 
 class CanvasAgentService:
@@ -150,6 +176,7 @@ class CanvasAgentService:
         case_id = f"interactive_{uuid.uuid4().hex[:10]}"
         started = time.perf_counter()
         agent = self.agent()
+        validate_inference_budget(parsed, agent)
         with self._run_lock:
             result = agent.run(
                 case_id=case_id,
