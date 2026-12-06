@@ -40,7 +40,7 @@ PAPER = ROOT / "paper"
 FIGURES = PAPER / "figures"
 SOURCE = PAPER / "manuscript_draft.md"
 METADATA = PAPER / "metadata.json"
-OUTPUT = ROOT / "DASE7506_StudentID_FullName.pdf"
+OUTPUT = ROOT / "DASE7506_3036801254_Wang Chaoyu.pdf"
 NAMED_OUTPUT = PAPER / "CanvasAgent_Final_Report.pdf"
 
 PAGE_WIDTH, PAGE_HEIGHT = A4
@@ -512,22 +512,14 @@ def author_block(metadata: dict, style_map: dict[str, ParagraphStyle]) -> list:
         names += ", and "
     names += authors[-1]["name"]
     details_text = " &nbsp;|&nbsp; ".join(
-        (
-            f'{html.escape(author["name"])}: '
-            f'{html.escape(author["student_id"])}, '
-            f'{html.escape(author["email"])}'
-        )
+        (f'{html.escape(author["name"])}: ' f'{html.escape(author["student_id"])}')
         for author in authors
     )
     return [
         Paragraph(html.escape(metadata["title"]), style_map["title"]),
         Paragraph(html.escape(names), style_map["author"]),
         Paragraph(
-            (
-                f'{html.escape(metadata["affiliation"])}<br/>'
-                f'{html.escape(metadata["department"])} | '
-                f"{details_text}"
-            ),
+            (f'{html.escape(metadata["affiliation"])}<br/>' f"{details_text}"),
             style_map["affiliation"],
         ),
     ]

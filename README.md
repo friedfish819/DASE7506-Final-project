@@ -8,15 +8,15 @@ backend and is available at `/index.html`.
 
 ## Final report
 
-- `DASE7506_StudentID_FullName.pdf`: IEEE A4 conference paper, at most 8 pages
+- `DASE7506_3036801254_Wang Chaoyu.pdf`: IEEE A4 conference paper, at most 8 pages
   including references.
 - `paper/manuscript_draft.md`: editable manuscript source.
 - `paper/build_paper.py`: deterministic PDF builder.
 - `paper/paper_check.json`: page-count, section, citation, and font checks.
 
-Author names, Student IDs, emails, institution, and the public repository URL
-are read from `paper/metadata.json`. Replace those placeholders and run
-`python paper/build_paper.py` to regenerate the final submission PDF.
+Author names, Student IDs, and the public repository URL are read from
+`paper/metadata.json`. Run `python paper/build_paper.py` to regenerate the
+final submission PDF.
 
 ## Quick start
 
@@ -37,7 +37,7 @@ python -m unittest discover -s tests -v
 
 The checked-in `checkpoints/*/best.pt` files are sufficient to reproduce all
 reported evaluation and demo results without retraining. Their SHA-256 hashes
-are printed by the Member A/B/C acceptance scripts.
+are printed by the canonical module acceptance scripts.
 
 Phase 0 establishes the shared, executable contract for a three-person final
 project. The final system trains three from-scratch models:
@@ -49,9 +49,9 @@ project. The final system trains three from-scratch models:
 Phase 0 froze the interfaces and verified that the three members could develop
 their modules independently without format drift.
 
-Member A's implementation now adds the deterministic dataset, instruction
-tokenizer, decoder-only Transformer, training loop, grammar-constrained
-decoder, generator evaluation, and visual gallery. See
+The program-generator implementation adds the deterministic dataset,
+instruction tokenizer, decoder-only Transformer, training loop,
+grammar-constrained decoder, generator evaluation, and visual gallery. See
 `docs/member_a.md`.
 
 The selected 0.83M-parameter generator reaches 100% valid parsing, 58.0%
@@ -124,14 +124,14 @@ tests/                     contract and negative tests
 
 ## Ownership
 
-- Member A: DSL, AST, tokenizer, program generator.
-- Member B: renderer consumption, visual verifier, verifier output.
-- Member C: edit actions, revision policy, agent controller, visualization.
+- Wang Chaoyu: DSL, AST, tokenizer, and program generator.
+- Yu Ke: renderer consumption, visual verifier, and verifier output.
+- Feng Qinfeng: edit actions, revision policy, agent controller, and visualization.
 
 The schema, fixtures, and data manifest are shared review artifacts. No member
 may introduce a private variant of these formats.
 
-## Member A commands
+## Generator commands
 
 ```bash
 python scripts/generate_data.py
@@ -143,7 +143,7 @@ python scripts/visualize_generator.py --split validation --limit 12
 python scripts/check_member_a.py --limit 50
 ```
 
-## Member B commands
+## Visual verifier commands
 
 ```bash
 python scripts/train_verifier.py --config configs/verifier_stage1.json --device cpu

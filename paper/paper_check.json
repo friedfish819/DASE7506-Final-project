@@ -1,6 +1,6 @@
 {
   "status": "pass",
-  "pdf": "DASE7506_StudentID_FullName.pdf",
+  "pdf": "DASE7506_3036801254_Wang Chaoyu.pdf",
   "total_pages": 8,
   "main_text_pages": 8,
   "references_page": 8,
@@ -29,9 +29,9 @@
   "placeholders": {
     "github_url": "https://github.com/friedfish819/DASE7506-Final-project",
     "student_ids": [
-      "[Student ID]",
-      "[Student ID]",
-      "[Student ID]"
+      "3036801254",
+      "3036843458",
+      "3036802595"
     ]
   },
   "fonts": [

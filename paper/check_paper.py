@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "paper"
 SOURCE = PAPER / "manuscript_draft.md"
 METADATA = PAPER / "metadata.json"
-PDF = ROOT / "DASE7506_StudentID_FullName.pdf"
+PDF = ROOT / "DASE7506_3036801254_Wang Chaoyu.pdf"
 
 
 def main() -> None:

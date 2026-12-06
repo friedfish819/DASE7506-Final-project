@@ -19,7 +19,7 @@ python paper/check_paper.py
 The main output is:
 
 ```text
-DASE7506_StudentID_FullName.pdf
+DASE7506_3036801254_Wang Chaoyu.pdf
 ```
 
 A descriptive copy is written to:
@@ -30,18 +30,10 @@ paper/CanvasAgent_Final_Report.pdf
 
 ## Before Final Submission
 
-Edit `paper/metadata.json` with:
-
-- the three members' full names;
-- Student IDs;
-- email addresses;
-- affiliation;
-- public GitHub repository URL.
-
-Then rebuild the PDF and rename it using the course convention:
+The final metadata is stored in `paper/metadata.json`. Rebuild the PDF with:
 
 ```text
-DASE7506_<StudentID>_<FullName>.pdf
+python paper/build_paper.py
 ```
 
 ## Structure

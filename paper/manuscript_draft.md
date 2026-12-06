@@ -1,13 +1,12 @@
 # CanvasAgent: Closing the Loop Between Program Generation and Visual Verification for Vector Drawing
 
-Member A, Member B, and Member C
+Wang Chaoyu, Yu Ke, and Feng Qinfeng
 DASE7506 Course Project
-[Student ID 1], [Student ID 2], [Student ID 3]
-[Email 1], [Email 2], [Email 3]
+Wang Chaoyu: 3036801254 | Yu Ke: 3036843458 | Feng Qinfeng: 3036802595
 
 ## Abstract
 
-Text-conditioned image generators can produce compelling raster scenes, but their outputs are difficult to audit, edit, and reproduce per object. This paper studies a narrower and more controllable problem: generating and repairing editable vector drawings from constrained scene descriptions. We present CanvasAgent, a compact closed-loop system trained from scratch without pretrained language or vision models. Each instruction is parsed into explicit visual constraints and a canonical abstract syntax tree (AST). A decoder-only Transformer generates a drawing program, a deterministic renderer converts the AST into SVG and a 72×72 raster image, a text-conditioned visual verifier predicts whether each constraint is satisfied, and a learned candidate scorer selects structured edits for a verifier-gated controller. We build a 30,000-scene benchmark with train, validation, in-distribution test, and compositional test splits. The 0.83M-parameter generator parses 100% of its outputs and satisfies all constraints in 58.0% of validation scenes. The 377,857-parameter verifier reaches 97.50% per-constraint accuracy and 0.8886 constraint AUC on validation, but its compositional generalization is poor. The closed loop raises all-constraint success from 58.0% to 79.72% on validation, from 56.8% to 78.8% on a 500-scene ID test, and from 44.2% to 71.9% on 1,000 compositional scenes. Gains are concentrated in explicit connection repairs, and verifier false negatives remain the main bottleneck. Code, configurations, checkpoints, and reproduction instructions are available at [PUBLIC GITHUB URL TO BE INSERTED].
+Text-conditioned image generators can produce compelling raster scenes, but their outputs are difficult to audit, edit, and reproduce per object. This paper studies a narrower and more controllable problem: generating and repairing editable vector drawings from constrained scene descriptions. We present CanvasAgent, a compact closed-loop system trained from scratch without pretrained language or vision models. Each instruction is parsed into explicit visual constraints and a canonical abstract syntax tree (AST). A decoder-only Transformer generates a drawing program, a deterministic renderer converts the AST into SVG and a 72×72 raster image, a text-conditioned visual verifier predicts whether each constraint is satisfied, and a learned candidate scorer selects structured edits for a verifier-gated controller. We build a 30,000-scene benchmark with train, validation, in-distribution test, and compositional test splits. The 0.83M-parameter generator parses 100% of its outputs and satisfies all constraints in 58.0% of validation scenes. The 377,857-parameter verifier reaches 97.50% per-constraint accuracy and 0.8886 constraint AUC on validation, but its compositional generalization is poor. The closed loop raises all-constraint success from 58.0% to 79.72% on validation, from 56.8% to 78.8% on a 500-scene ID test, and from 44.2% to 71.9% on 1,000 compositional scenes. Gains are concentrated in explicit connection repairs, and verifier false negatives remain the main bottleneck. Code, configurations, checkpoints, and reproduction instructions are available at https://github.com/friedfish819/DASE7506-Final-project.
 
 **Index Terms**—Vector graphics, program generation, visual verification, closed-loop agents, compositional generalization, reproducible benchmark.
 
@@ -247,7 +246,7 @@ The repository contains the source code, configuration files, executable AST par
 
 ## Contribution Statement
 
-Member A designed the canonical DSL and data protocol, implemented the scene generator and instruction tokenizer, trained the program generator, and produced the generator evaluation and gallery. Member B implemented the rasterizer, visual verifier, calibration pipeline, verifier evaluation, and attention visualizations. Member C implemented the edit-action schema, candidate enumeration, learned revision scorer, closed-loop controller, interactive demonstration, and failure-case analysis. All members jointly reviewed the evaluation protocol, verified the reported results, and edited the manuscript.
+Wang Chaoyu designed the canonical DSL and data protocol, implemented the scene generator and instruction tokenizer, trained the program generator, and produced the generator evaluation and gallery. Yu Ke implemented the rasterizer, visual verifier, calibration pipeline, verifier evaluation, and attention visualizations. Feng Qinfeng implemented the edit-action schema, candidate enumeration, learned revision scorer, closed-loop controller, interactive demonstration, and failure-case analysis. All members jointly reviewed the evaluation protocol, verified the reported results, and edited the manuscript.
 
 ## AI Use Disclosure
 
