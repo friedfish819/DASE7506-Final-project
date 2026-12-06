@@ -33,6 +33,7 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements-lock.txt
 python scripts/generate_data.py
 python -m unittest discover -s tests -v
+python paper/check_paper.py
 ```
 
 The checked-in `checkpoints/*/best.pt` files are sufficient to reproduce all

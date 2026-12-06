@@ -1,4 +1,6 @@
-# Member A training and checkpoint inference.
+# Training, checkpoint inference, demo, and paper validation.
 torch==2.7.1
 numpy==2.5.3
 Pillow==10.3.0
+PyMuPDF==2.0.0
+reportlab==5.0.1
